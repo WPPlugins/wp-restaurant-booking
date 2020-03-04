@@ -3,7 +3,7 @@
  * 
  * @author ilGhera
  * @package wc-restaurant-booking/js
- * @since 1.0.0
+ * @since 1.1.0
  */
 
 var wprbAdminController = function() {
@@ -22,6 +22,8 @@ var wprbAdminController = function() {
 		self.removeLastMinute();
 		self.addclosingPeriod();
 		self.removeClosingPeriod();
+		self.addRoomTables();
+		self.removeRoomTables();
 		self.minDateClosingPeriodTo();
 		self.autoCompleteFields('internal');
 		self.autoCompleteFields('external');
@@ -185,6 +187,9 @@ var wprbAdminController = function() {
 
 					$(prev).after(response);
 
+					/*Display go premium*/
+					$('.go-premium', container).show('slow');
+
 				})
 
 			})
@@ -203,9 +208,17 @@ var wprbAdminController = function() {
 
 			$(document).on('click', '.remove-hours-hover', function(){
 
-				var element = $(this).closest('.hours-element');
+				var container = $(this).closest('.wprb-hours-container');
+				var element   = $(this).closest('.hours-element');
 
 				$(element).remove();
+
+				/*Hide go premium*/
+				if ( $('.wprb-hours-element-2', container).length == 0 ) {
+
+					$('.go-premium', container).hide();
+
+				}
 
 			})
 
@@ -414,6 +427,67 @@ var wprbAdminController = function() {
 			$('#wprb-closing-period-from').on('change', function(){
 
 				$('#wprb-closing-period-to').attr('min', $(this).val());
+
+			})
+
+		})
+
+	}
+
+
+	/**
+	 * Add a new room tables element
+	 */
+	self.addRoomTables = function() {
+
+		jQuery(function($){
+
+			$(document).on('click', '.add-room-tables-hover', function(){
+
+				var count = $('.room-tables-element').length;
+				var prev  = $('.wprb-room-tables-element-' + ( count - 1 ) );
+				var next  = count;
+				var data  = {
+					'action': 'wprb-add-room-tables',
+					'wprb-add-room-tables-nonce': wprbSettings.addRoomTablesNonce,
+					'number': next
+				}
+
+				$.post(ajaxurl, data, function(response){
+
+					/*Display go premium*/
+					$('.wprb-set-rooms-tables .go-premium').show('slow');
+					
+					$(prev).after(response);
+
+				})
+
+			})
+
+		})
+
+	}
+
+
+	/**
+	 * Remove a room tables element
+	 */
+	self.removeRoomTables = function() {
+
+		jQuery(function($){
+
+			$(document).on('click', '.remove-room-tables-hover', function(){
+
+				var element = $(this).closest('.room-tables-element');
+
+				$(element).remove();
+
+				/*Hide go premium*/
+				if ( $('.wprb-room-tables-element-1').length == 0 ) {
+
+					$('.wprb-set-rooms-tables .go-premium').hide();
+
+				}
 
 			})
 

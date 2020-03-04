@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInite156a4e12aefbb0a5fe15a9c52c1a6d7
+class ComposerStaticInit63d1e397487a51f8cbbe2a9c91d3a068
 {
     public static function getInitializer(ClassLoader $loader)
     {
