@@ -30,7 +30,7 @@ class InstalledVersions
     'aliases' => 
     array (
     ),
-    'reference' => 'a94cc955bedc9941a6095c12bbd4ed9ed7169191',
+    'reference' => 'a949945f25bdce533582a9dcb25d04b63898b118',
     'name' => '__root__',
   ),
   'versions' => 
@@ -42,7 +42,7 @@ class InstalledVersions
       'aliases' => 
       array (
       ),
-      'reference' => 'a94cc955bedc9941a6095c12bbd4ed9ed7169191',
+      'reference' => 'a949945f25bdce533582a9dcb25d04b63898b118',
     ),
     'harvesthq/chosen' => 
     array (
