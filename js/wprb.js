@@ -3,7 +3,8 @@
  * 
  * @author ilGhera
  * @package wc-restaurant-booking/js
- * @since 1.1.3
+ *
+ * @since 1.2.0
  */
 
 var wprbController = function() {
@@ -140,6 +141,7 @@ var wprbController = function() {
 
 			var datepicker    = $('.datepicker-here').datepicker().data('datepicker');
 			var people        = $('.booking-people .people-container');
+			var mins_bookable = $('.booking-people .people-container span');
 			var people_select = $('.booking-people_numbers__number select');
 			var date_selected;
 			var options;
@@ -166,6 +168,19 @@ var wprbController = function() {
 
 					date         = date_selected.toLocaleString('en-EN', options);
 					display_date = date_selected.toLocaleString(wprbSettings.locale, options);
+
+					/*Get the min bookable number*/
+					data = {
+						'action': 'wprb-get-min-bookable',
+						'wprb-max-bookable-nonce': wprbSettings.maxBookableNonce,
+						'date': date,
+					}
+
+					$.post(wprbSettings.ajaxURL, data, function(response){
+
+						$(mins_bookable).html(response);
+
+					})
 
 					/*Get the max bookable number*/
 					data = {
@@ -218,13 +233,13 @@ var wprbController = function() {
 		jQuery(function($){
 
 			var people   = $('.booking-people_numbers');
-			var number   = $('.booking-people_numbers__number input');
 			var select   = $('.booking-people_numbers__number select');
 			var calendar = $('.datepicker-here');
-			var date;
+			var date, number;
 
-			$(number).on('click', function(){
+			$('body').on('click', '.booking-people_numbers__number input', function(){
 
+			    number = $('.booking-people_numbers__number input');
 				people = $('.people-field').attr('value');
 				
 				/*The date must be set before*/

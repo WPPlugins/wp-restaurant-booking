@@ -1,9 +1,9 @@
 === WP Restaurant Booking ===
 Contributors: ghera74
-Tags: booking, ticket, reservation, restaurant, bar, table, last minute, calendar, day, hour, outdoor
-Version: 1.1.9
+Tags: booking, ticket, reservation, restaurant, bar
+Version: 1.2.0
 Requires at least: 4.0
-Tested up to: 6.5
+Tested up to: 6.7
 License: GPLv2
 
 **WP Restaurant Booking** is a feature-rich and easy to use reservation system for bars and restaurants.
@@ -57,6 +57,13 @@ https://youtu.be/fAk2Hzm2E7k
 
 
 == Changelog ==
+
+= 1.2.0 = 
+Release Date: 28 November 2024
+
+* Enhancement: Select the minimum number of bookable seats for each day of the week
+* Update: (Premium) Plugin Update Checker
+
 
 = 1.1.9 = 
 Release Date: 13 October 2023

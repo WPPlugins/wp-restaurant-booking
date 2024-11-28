@@ -4,7 +4,8 @@
  *
  * @author ilGhera
  * @package wp-restaurant-booking/admin
- * @since 1.1.3
+ *
+ * @since 1.2.0
  */
 
 $admin                     = new WPRB_Admin();

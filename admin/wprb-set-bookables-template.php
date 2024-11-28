@@ -4,7 +4,8 @@
  *
  * @author ilGhera
  * @package wp-restaurant-booking/admin
- * @since 1.1.7
+ *
+ * @since 1.2.0
  */
 
 $bookable       = get_option( 'wprb-bookable' );
@@ -32,6 +33,7 @@ $bookable       = get_option( 'wprb-bookable' );
 						if ( 'mon' === $key ) {
 							echo '<div class="wprb-col"><h4>' . esc_html__( 'Internal seats', 'wp-restaurant-booking' ) . '</h4></div>';
 							echo '<div class="wprb-col external"><h4>' . esc_html__( 'External seats', 'wp-restaurant-booking' ) . '</h4></div>';
+							echo '<div class="wprb-col min-bookable"><h4>' . esc_html__( 'Minimum bookable number', 'wp-restaurant-booking' ) . '</h4></div>';
 							echo '<div class="wprb-col max-bookable"><h4>' . esc_html__( 'Maximum bookable number', 'wp-restaurant-booking' ) . '</h4></div>';
 							echo '<div class="clear"></div>';
 						}
@@ -51,6 +53,14 @@ $bookable       = get_option( 'wprb-bookable' );
 
 							echo '<input type="number" name="wprb-external-seats-' . esc_attr( $key ) . '" id="wprb-external-seats" class="' . esc_attr( $key ) . '" placeholder="0" value="0" disabled>';
 
+						echo '</div>';
+
+						echo '<div class="wprb-col min-bookable">';
+
+							/*Single data from the db*/
+							$min_bookable = isset( $bookable[ $key ]['min'] ) ? $bookable[ $key ]['min'] : 0;
+
+							echo '<input type="number" name="wprb-min-bookable-' . esc_attr( $key ) . '" id="wprb-min-bookable" class="' . esc_attr( $key ) . '" placeholder="0" value="' . esc_html( $min_bookable ) . '">';
 						echo '</div>';
 
 						echo '<div class="wprb-col max-bookable">';

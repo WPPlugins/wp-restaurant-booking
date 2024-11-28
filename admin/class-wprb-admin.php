@@ -4,9 +4,17 @@
  *
  * @author ilGhera
  * @package wp-restaurant-booking/admin
- * @since 1.1.7
+ *
+ * @since 1.2.0
  */
 class WPRB_Admin {
+
+    /**
+     * The hours saved for every day of the week
+     *
+     * @var array 
+     */
+    public $saved_hours;
 
 
 	/**
@@ -645,6 +653,11 @@ class WPRB_Admin {
 					$save_bookable[ $day ]['externals'] = $externals;
 
 				}
+
+				/*Min number bookable*/
+				$min_bookable = isset( $_POST[ 'wprb-min-bookable-' . $day ] ) ? sanitize_text_field( wp_unslash( $_POST[ 'wprb-min-bookable-' . $day ] ) ) : 0;
+
+				$save_bookable[ $day ]['min'] = $min_bookable;
 
 				/*Max number bookable*/
 				$max_bookable = isset( $_POST[ 'wprb-max-bookable-' . $day ] ) ? sanitize_text_field( wp_unslash( $_POST[ 'wprb-max-bookable-' . $day ] ) ) : 0;

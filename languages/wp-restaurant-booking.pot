@@ -13,133 +13,133 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Poedit 3.2.2\n"
+"X-Generator: Poedit 3.4.2\n"
 "X-Poedit-KeywordsList: __;_e;esc_html__;esc_html_e;esc_attr__;esc_attr_e\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-SearchPath-0: .\n"
 "X-Poedit-SearchPathExcluded-0: vendor\n"
 "X-Poedit-SearchPathExcluded-1: plugin-update-checker\n"
 
-#: admin/class-wprb-admin.php:124
+#: admin/class-wprb-admin.php:132
 msgid "Reservations Manager"
 msgstr ""
 
-#: admin/class-wprb-admin.php:213 includes/class-wprb-reservations.php:127
+#: admin/class-wprb-admin.php:221 includes/class-wprb-reservations.php:127
 msgid "All reservations"
 msgstr ""
 
-#: admin/class-wprb-admin.php:216
+#: admin/class-wprb-admin.php:224
 msgid "Add New"
 msgstr ""
 
-#: admin/class-wprb-admin.php:219
+#: admin/class-wprb-admin.php:227
 msgid "Settings"
 msgstr ""
 
-#: admin/class-wprb-admin.php:232
+#: admin/class-wprb-admin.php:240
 msgid "monday"
 msgstr ""
 
-#: admin/class-wprb-admin.php:233
+#: admin/class-wprb-admin.php:241
 msgid "tuesday"
 msgstr ""
 
-#: admin/class-wprb-admin.php:234
+#: admin/class-wprb-admin.php:242
 msgid "wednesday"
 msgstr ""
 
-#: admin/class-wprb-admin.php:235
+#: admin/class-wprb-admin.php:243
 msgid "thursday"
 msgstr ""
 
-#: admin/class-wprb-admin.php:236
+#: admin/class-wprb-admin.php:244
 msgid "friday"
 msgstr ""
 
-#: admin/class-wprb-admin.php:237
+#: admin/class-wprb-admin.php:245
 msgid "saturday"
 msgstr ""
 
-#: admin/class-wprb-admin.php:238
+#: admin/class-wprb-admin.php:246
 msgid "sunday"
 msgstr ""
 
-#: admin/class-wprb-admin.php:249
+#: admin/class-wprb-admin.php:257
 msgid "This is a premium functionality, click here for more information"
 msgstr ""
 
-#: admin/class-wprb-admin.php:305 admin/class-wprb-admin.php:547
+#: admin/class-wprb-admin.php:313 admin/class-wprb-admin.php:555
 msgid "From"
 msgstr ""
 
-#: admin/class-wprb-admin.php:308 admin/class-wprb-admin.php:404
-#: admin/class-wprb-admin.php:550
+#: admin/class-wprb-admin.php:316 admin/class-wprb-admin.php:412
+#: admin/class-wprb-admin.php:558
 msgid "to"
 msgstr ""
 
-#: admin/class-wprb-admin.php:311
+#: admin/class-wprb-admin.php:319
 msgid "every (minutes)"
 msgstr ""
 
-#: admin/class-wprb-admin.php:398
+#: admin/class-wprb-admin.php:406
 msgid "On"
 msgstr ""
 
-#: admin/class-wprb-admin.php:401
+#: admin/class-wprb-admin.php:409
 msgid "from"
 msgstr ""
 
-#: admin/class-wprb-admin.php:407
+#: admin/class-wprb-admin.php:415
 msgid "people"
 msgstr ""
 
-#: admin/class-wprb-admin.php:455 admin/class-wprb-admin.php:755
+#: admin/class-wprb-admin.php:463 admin/class-wprb-admin.php:768
 #, php-format
 msgid "Room %d"
 msgstr ""
 
-#: admin/class-wprb-admin.php:459
+#: admin/class-wprb-admin.php:467
 msgid "Name"
 msgstr ""
 
-#: admin/class-wprb-admin.php:462 admin/class-wprb-admin.php:820
+#: admin/class-wprb-admin.php:470 admin/class-wprb-admin.php:833
 msgid "Tables"
 msgstr ""
 
-#: admin/class-wprb-admin.php:481
+#: admin/class-wprb-admin.php:489
 msgid "Add a name and the number of tables to this restaurant room"
 msgstr ""
 
-#: admin/class-wprb-admin.php:805
+#: admin/class-wprb-admin.php:818
 msgid "It seems like you don't have permission to see this page"
 msgstr ""
 
-#: admin/class-wprb-admin.php:813
+#: admin/class-wprb-admin.php:826
 msgid "WP Restaurant Booking"
 msgstr ""
 
-#: admin/class-wprb-admin.php:818
+#: admin/class-wprb-admin.php:831
 msgid "General"
 msgstr ""
 
-#: admin/class-wprb-admin.php:819
+#: admin/class-wprb-admin.php:832
 msgid "Bookables places"
 msgstr ""
 
-#: admin/class-wprb-admin.php:821
+#: admin/class-wprb-admin.php:834
 msgid "Hours"
 msgstr ""
 
-#: admin/class-wprb-admin.php:822
+#: admin/class-wprb-admin.php:835
 msgid "Closing days"
 msgstr ""
 
-#: admin/class-wprb-admin.php:823
-#: includes/class-wprb-reservation-widget.php:463
+#: admin/class-wprb-admin.php:836
+#: includes/class-wprb-reservation-widget.php:514
 msgid "Last minute"
 msgstr ""
 
-#: admin/class-wprb-admin.php:824
+#: admin/class-wprb-admin.php:837
 msgid "Notifications"
 msgstr ""
 
@@ -163,34 +163,38 @@ msgstr ""
 msgid "You have not set up a license key and you cannot receive updates."
 msgstr ""
 
-#: admin/wprb-set-bookables-template.php:17
-#: admin/wprb-set-bookables-template.php:34
+#: admin/wprb-set-bookables-template.php:18
+#: admin/wprb-set-bookables-template.php:35
 msgid "External seats"
 msgstr ""
 
-#: admin/wprb-set-bookables-template.php:20
+#: admin/wprb-set-bookables-template.php:21
 msgid "Activate if external seats are available in your restaurant in this season."
 msgstr ""
 
-#: admin/wprb-set-bookables-template.php:25
+#: admin/wprb-set-bookables-template.php:26
 msgid "Bookable seats"
 msgstr ""
 
-#: admin/wprb-set-bookables-template.php:33
+#: admin/wprb-set-bookables-template.php:34
 msgid "Internal seats"
 msgstr ""
 
-#: admin/wprb-set-bookables-template.php:35
+#: admin/wprb-set-bookables-template.php:36
+msgid "Minimum bookable number"
+msgstr ""
+
+#: admin/wprb-set-bookables-template.php:37
 msgid "Maximum bookable number"
 msgstr ""
 
-#: admin/wprb-set-bookables-template.php:75
+#: admin/wprb-set-bookables-template.php:85
 msgid "Set seats that can be booked for each day of the week."
 msgstr ""
 
-#: admin/wprb-set-bookables-template.php:84
+#: admin/wprb-set-bookables-template.php:94
 #: admin/wprb-set-closing-days-template.php:48
-#: admin/wprb-set-general-template.php:103 admin/wprb-set-hours-template.php:48
+#: admin/wprb-set-general-template.php:104 admin/wprb-set-hours-template.php:48
 #: admin/wprb-set-last-minute-template.php:51
 #: admin/wprb-set-notifications-template.php:87
 #: admin/wprb-set-tables-template.php:27
@@ -217,76 +221,76 @@ msgstr ""
 msgid "Add a new closing period."
 msgstr ""
 
-#: admin/wprb-set-general-template.php:24
+#: admin/wprb-set-general-template.php:25
 #: admin/wprb-set-last-minute-template.php:19
 msgid "Activate"
 msgstr ""
 
-#: admin/wprb-set-general-template.php:27
+#: admin/wprb-set-general-template.php:28
 msgid "Display the booking button and receive reservations."
 msgstr ""
 
-#: admin/wprb-set-general-template.php:31
+#: admin/wprb-set-general-template.php:32
 msgid "Button position"
 msgstr ""
 
-#: admin/wprb-set-general-template.php:34
+#: admin/wprb-set-general-template.php:35
 msgid "Top left"
 msgstr ""
 
-#: admin/wprb-set-general-template.php:35
+#: admin/wprb-set-general-template.php:36
 msgid "Top right"
 msgstr ""
 
-#: admin/wprb-set-general-template.php:36
+#: admin/wprb-set-general-template.php:37
 msgid "Custom"
 msgstr ""
 
-#: admin/wprb-set-general-template.php:38
+#: admin/wprb-set-general-template.php:39
 msgid "Booking button position. Custom position requires use of shortcode [booking-button]."
 msgstr ""
 
-#: admin/wprb-set-general-template.php:42
+#: admin/wprb-set-general-template.php:43
 msgid "Privacy policy"
 msgstr ""
 
-#: admin/wprb-set-general-template.php:45
+#: admin/wprb-set-general-template.php:46
 msgid "No page"
 msgstr ""
 
-#: admin/wprb-set-general-template.php:67
+#: admin/wprb-set-general-template.php:68
 msgid "Select the page to use for the privacy policy"
 msgstr ""
 
-#: admin/wprb-set-general-template.php:71
+#: admin/wprb-set-general-template.php:72
 msgid "Display number"
 msgstr ""
 
-#: admin/wprb-set-general-template.php:74
+#: admin/wprb-set-general-template.php:75
 msgid "Display the number of available seats to the user."
 msgstr ""
 
-#: admin/wprb-set-general-template.php:78
+#: admin/wprb-set-general-template.php:79
 msgid "Margin time"
 msgstr ""
 
-#: admin/wprb-set-general-template.php:81
+#: admin/wprb-set-general-template.php:82
 msgid "The time within which it is possible to book."
 msgstr ""
 
-#: admin/wprb-set-general-template.php:85
+#: admin/wprb-set-general-template.php:86
 msgid "Medium time"
 msgstr ""
 
-#: admin/wprb-set-general-template.php:88
+#: admin/wprb-set-general-template.php:89
 msgid "An estimate about the minutes passed by the customer at the table."
 msgstr ""
 
-#: admin/wprb-set-general-template.php:92
+#: admin/wprb-set-general-template.php:93
 msgid "Expiration time"
 msgstr ""
 
-#: admin/wprb-set-general-template.php:95
+#: admin/wprb-set-general-template.php:96
 msgid "The delay time in minutes to consider a reservation as expired."
 msgstr ""
 
@@ -304,7 +308,7 @@ msgid "Description"
 msgstr ""
 
 #: admin/wprb-set-last-minute-template.php:28
-#: includes/class-wprb-reservation-widget.php:311
+#: includes/class-wprb-reservation-widget.php:362
 msgid "Last minutes are tables available only for a limited time"
 msgstr ""
 
@@ -444,138 +448,138 @@ msgstr ""
 msgid "New reservation from %1$s for %2$s"
 msgstr ""
 
-#: includes/class-wprb-reservation-widget.php:126
+#: includes/class-wprb-reservation-widget.php:136
 msgid "Please select a date first"
 msgstr ""
 
-#: includes/class-wprb-reservation-widget.php:127
+#: includes/class-wprb-reservation-widget.php:137
 #: includes/class-wprb-reservations.php:77
 msgid "This date is not available"
 msgstr ""
 
-#: includes/class-wprb-reservation-widget.php:131
-#: includes/class-wprb-reservation-widget.php:702
+#: includes/class-wprb-reservation-widget.php:141
+#: includes/class-wprb-reservation-widget.php:753
 #: includes/class-wprb-reservations.php:1106
 #: includes/wprb-reservation-template.php:73
 msgid "Time"
 msgstr ""
 
-#: includes/class-wprb-reservation-widget.php:199
-#: includes/class-wprb-reservation-widget.php:631
-#: includes/class-wprb-reservation-widget.php:673
+#: includes/class-wprb-reservation-widget.php:209
+#: includes/class-wprb-reservation-widget.php:682
+#: includes/class-wprb-reservation-widget.php:724
 msgid "book now"
 msgstr ""
 
-#: includes/class-wprb-reservation-widget.php:274
+#: includes/class-wprb-reservation-widget.php:323
 msgid "Select the day"
 msgstr ""
 
-#: includes/class-wprb-reservation-widget.php:285
-#: includes/class-wprb-reservation-widget.php:694
+#: includes/class-wprb-reservation-widget.php:334
+#: includes/class-wprb-reservation-widget.php:745
 #: includes/class-wprb-reservations.php:1107
 #: includes/wprb-reservation-template.php:58
 msgid "People"
 msgstr ""
 
-#: includes/class-wprb-reservation-widget.php:343
+#: includes/class-wprb-reservation-widget.php:394
 msgid "Not available"
 msgstr ""
 
-#: includes/class-wprb-reservation-widget.php:352
+#: includes/class-wprb-reservation-widget.php:403
 #, php-format
 msgid "Available seats: %d"
 msgstr ""
 
-#: includes/class-wprb-reservation-widget.php:356
+#: includes/class-wprb-reservation-widget.php:407
 msgid "AVAILABLE SEATS\n"
 msgstr ""
 
-#: includes/class-wprb-reservation-widget.php:359
+#: includes/class-wprb-reservation-widget.php:410
 #, php-format
 msgid "Indoor: %d\n"
 msgstr ""
 
-#: includes/class-wprb-reservation-widget.php:362
+#: includes/class-wprb-reservation-widget.php:413
 #, php-format
 msgid "Outdoor: %d"
 msgstr ""
 
-#: includes/class-wprb-reservation-widget.php:396
+#: includes/class-wprb-reservation-widget.php:447
 msgid "Select the time"
 msgstr ""
 
-#: includes/class-wprb-reservation-widget.php:463
+#: includes/class-wprb-reservation-widget.php:514
 msgid "Last minute available"
 msgstr ""
 
-#: includes/class-wprb-reservation-widget.php:472
+#: includes/class-wprb-reservation-widget.php:523
 #, php-format
 msgid "Available until %s"
 msgstr ""
 
-#: includes/class-wprb-reservation-widget.php:533
+#: includes/class-wprb-reservation-widget.php:584
 msgid "Outdoor table available"
 msgstr ""
 
-#: includes/class-wprb-reservation-widget.php:534
+#: includes/class-wprb-reservation-widget.php:585
 msgid "Yes"
 msgstr ""
 
-#: includes/class-wprb-reservation-widget.php:535
+#: includes/class-wprb-reservation-widget.php:586
 msgid "No"
 msgstr ""
 
-#: includes/class-wprb-reservation-widget.php:539
+#: includes/class-wprb-reservation-widget.php:590
 msgid "Only available outdoor"
 msgstr ""
 
-#: includes/class-wprb-reservation-widget.php:540
+#: includes/class-wprb-reservation-widget.php:591
 msgid "Yes, no problem"
 msgstr ""
 
-#: includes/class-wprb-reservation-widget.php:597
+#: includes/class-wprb-reservation-widget.php:648
 msgid "Complete your reservation"
 msgstr ""
 
-#: includes/class-wprb-reservation-widget.php:601
+#: includes/class-wprb-reservation-widget.php:652
 msgid "First name*"
 msgstr ""
 
-#: includes/class-wprb-reservation-widget.php:602
+#: includes/class-wprb-reservation-widget.php:653
 msgid "Last name*"
 msgstr ""
 
-#: includes/class-wprb-reservation-widget.php:603
+#: includes/class-wprb-reservation-widget.php:654
 msgid "Email*"
 msgstr ""
 
-#: includes/class-wprb-reservation-widget.php:604
+#: includes/class-wprb-reservation-widget.php:655
 msgid "Phone number*"
 msgstr ""
 
-#: includes/class-wprb-reservation-widget.php:606
+#: includes/class-wprb-reservation-widget.php:657
 msgid "Add more details"
 msgstr ""
 
-#: includes/class-wprb-reservation-widget.php:649
+#: includes/class-wprb-reservation-widget.php:700
 msgid "Reservation completed"
 msgstr ""
 
-#: includes/class-wprb-reservation-widget.php:655
+#: includes/class-wprb-reservation-widget.php:706
 #, php-format
 msgid "Thanks %s!\n"
 msgstr ""
 
-#: includes/class-wprb-reservation-widget.php:657
+#: includes/class-wprb-reservation-widget.php:708
 msgid "Your reservation has been received."
 msgstr ""
 
-#: includes/class-wprb-reservation-widget.php:685
+#: includes/class-wprb-reservation-widget.php:736
 #: includes/wprb-reservation-template.php:65
 msgid "Date"
 msgstr ""
 
-#: includes/class-wprb-reservation-widget.php:710
+#: includes/class-wprb-reservation-widget.php:761
 msgid "Complete"
 msgstr ""
 

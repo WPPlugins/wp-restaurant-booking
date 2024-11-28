@@ -3,7 +3,8 @@
  * 
  * @author ilGhera
  * @package wc-restaurant-booking/js
- * @since 1.1.0
+ *
+ * @since 1.2.0
  */
 
 var wprbAdminController = function() {
@@ -27,6 +28,7 @@ var wprbAdminController = function() {
 		self.minDateClosingPeriodTo();
 		self.autoCompleteFields('internal');
 		self.autoCompleteFields('external');
+		self.autoCompleteFields('min');
 		self.autoCompleteFields('max');
 		self.lastMinuteElement();
 		self.notificationsElement();
@@ -248,6 +250,11 @@ var wprbAdminController = function() {
 
 				case 'external':
 				element = '#wprb-external-seats';
+
+				break;
+
+				case 'min':
+				element = '#wprb-min-bookable';
 
 				break;
 

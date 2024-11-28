@@ -4,9 +4,17 @@
  *
  * @author ilGhera
  * @package wp-restaurant-booking/includes
- * @since 1.1.7
+ *
+ * @since 1.2.0
  */
 class WPRB_Reservation_Widget {
+
+    /**
+     * Check if the booking system is active
+     *
+     * @var bool
+     */
+    public $power_on;
 
 
 	/**
@@ -28,6 +36,8 @@ class WPRB_Reservation_Widget {
 		add_action( 'wp_ajax_wprb-check-for-external-seats', array( $this, 'external_seats_element_callback' ) );
 		add_action( 'wp_ajax_nopriv_wprb-check-for-external-seats', array( $this, 'external_seats_element_callback' ) );
 
+		add_action( 'wp_ajax_wprb-get-min-bookable', array( $this, 'get_min_bookable' ) );
+		add_action( 'wp_ajax_nopriv_wprb-get-min-bookable', array( $this, 'get_min_bookable' ) );
 		add_action( 'wp_ajax_wprb-get-max-bookable', array( $this, 'get_max_bookable' ) );
 		add_action( 'wp_ajax_nopriv_wprb-get-max-bookable', array( $this, 'get_max_bookable' ) );
 
@@ -224,6 +234,43 @@ class WPRB_Reservation_Widget {
 
 	}
 
+
+	/**
+	 * Get the min number of people bookable in the specified day of the week
+	 *
+	 * @return mixed the people select options of the widget
+	 */
+	public function get_min_bookable() {
+
+		if ( isset( $_POST['date'], $_POST['wprb-max-bookable-nonce'] ) && wp_verify_nonce( wp_unslash( $_POST['wprb-max-bookable-nonce'] ), 'wprb-max-bookable' ) ) {
+
+			$date = $_POST['date'] ? sanitize_text_field( wp_unslash( $_POST['date'] ) ) : '';
+
+			if ( $date ) {
+
+				$the_date = strtolower( date( 'D', strtotime( $date ) ) );
+				$bookable = get_option( 'wprb-bookable' );
+
+				$min = isset( $bookable[ $the_date ]['min'] ) ? $bookable[ $the_date ]['min'] : 1;
+                $min = 0 === intval( $min ) ? 1 : $min;
+
+				if ( $min ) {
+
+					for ( $i = 0; $i < 3; $i++ ) {
+						echo '<li class="booking-people_numbers__number"><input type="button" value="' . esc_attr( $min + $i ) . '"></li>';
+					}
+
+				}
+
+			}
+
+		}
+
+		exit;
+
+	}
+
+
 	/**
 	 * Get the max number of people bookable in the specified day of the week
 	 *
@@ -240,13 +287,15 @@ class WPRB_Reservation_Widget {
 				$the_date = strtolower( date( 'D', strtotime( $date ) ) );
 				$bookable = get_option( 'wprb-bookable' );
 
+				$min = isset( $bookable[ $the_date ]['min'] ) ? $bookable[ $the_date ]['min'] : null;
+                $min = 0 === intval( $min ) ? 4 : $min + 3;
 				$max = isset( $bookable[ $the_date ]['max'] ) ? $bookable[ $the_date ]['max'] : 12;
 
 				if ( $max ) {
 
 					echo '<option value="" style="display: none;">+</option>';
 
-					for ( $i = 4; $i <= $max; $i++ ) {
+					for ( $i = $min; $i <= $max; $i++ ) {
 						echo '<option value="' . esc_attr( $i ) . '">' . esc_html( $i ) . '</option>';
 					}
 
@@ -285,9 +334,11 @@ class WPRB_Reservation_Widget {
 				echo '<div class="booking-label left-20">' . esc_html( wp_unslash( __( 'People', 'wp-restaurant-booking' ) ) ) . '</div>';
 
 				echo '<ul class="booking-people_numbers">';
+                    echo '<span class="mins-bookable">';
 					echo '<li class="booking-people_numbers__number"><input type="button" value="1"></li>';
 					echo '<li class="booking-people_numbers__number"><input type="button" value="2"></li>';
 					echo '<li class="booking-people_numbers__number"><input type="button" value="3"></li>';
+                    echo '</span>';
 					echo '<li class="booking-people_numbers__number">';
 						echo '<select disabled="disabled">';
 							echo '<option value="" style="display: none;">+</option>';
