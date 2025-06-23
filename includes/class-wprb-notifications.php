@@ -5,7 +5,7 @@
  * @author ilGhera
  * @package wp-restaurant-booking/includes
  *
- * @since 1.1.11
+ * @since 1.2.1
  */
 class WPRB_Notifications {
 
@@ -222,11 +222,11 @@ class WPRB_Notifications {
 	 */
 	public function mail_from_filters() {
 
-		/*Email addres to noreplay*/
+		/*Email addres to noreply*/
 		add_filter(
 			'wp_mail_from',
 			function( $email ) {
-				$output = str_replace( 'wordpress', 'noreplay', $email );
+				$output = str_replace( 'wordpress', 'noreply', $email );
 				return $output;
 			}
 		);
@@ -262,5 +262,5 @@ class WPRB_Notifications {
 		}
 
 	}
-
 }
+

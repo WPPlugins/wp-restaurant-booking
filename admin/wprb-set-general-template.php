@@ -78,21 +78,21 @@ $policy_page               = get_option( 'wprb-policy-page' );
 		<tr>
 			<th scope="row"><?php esc_html_e( 'Margin time', 'wp-restaurant-booking' ); ?></th>
 			<td>
-				<input type="number" name="wprb-margin-time" step="5" min="10" max="1440" value="<?php echo esc_attr( $margin_time ); ?>" placeholder="Default 60">
+				<input type="number" name="wprb-margin-time" class="wprb-selector" step="5" min="10" max="1440" value="<?php echo esc_attr( $margin_time ); ?>" placeholder="Default 60">
 				<p class="description"><?php esc_html_e( 'The time within which it is possible to book.', 'wp-restaurant-booking' ); ?></p>
 			</td>
 		</tr>
 		<tr>
 			<th scope="row"><?php esc_html_e( 'Medium time', 'wp-restaurant-booking' ); ?></th>
 			<td>
-				<input type="number" name="wprb-medium-time" step="5" min="10" max="180" value="<?php echo esc_attr( $medium_time ); ?>" placeholder="Default 60">
+				<input type="number" name="wprb-medium-time" class="wprb-selector" step="5" min="10" max="180" value="<?php echo esc_attr( $medium_time ); ?>" placeholder="Default 60">
 				<p class="description"><?php esc_html_e( 'An estimate about the minutes passed by the customer at the table.', 'wp-restaurant-booking' ); ?></p>
 			</td>
 		</tr>
 		<tr>
 			<th scope="row"><?php esc_html_e( 'Expiration time', 'wp-restaurant-booking' ); ?></th>
 			<td>
-				<input type="number" name="wprb-expiration-time" step="5" min="10" max="1440" value="<?php echo esc_attr( $expiration_time ); ?>" placeholder="Default 60">
+				<input type="number" name="wprb-expiration-time" class="wprb-selector" step="5" min="10" max="1440" value="<?php echo esc_attr( $expiration_time ); ?>" placeholder="Default 60">
 				<p class="description"><?php esc_html_e( 'The delay time in minutes to consider a reservation as expired.', 'wp-restaurant-booking' ); ?></p>
 			</td>
 		</tr>

@@ -577,6 +577,10 @@ span.external {
 	margin-top: 5px;
 }
 
+.wprb-selector {
+    width: 110px;
+}
+
 @media screen and (max-width: 1000px) {
 
 	.wrap-left {
