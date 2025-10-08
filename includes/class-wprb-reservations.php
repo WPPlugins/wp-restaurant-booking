@@ -39,7 +39,6 @@ class WPRB_Reservations {
 
 	}
 
-
 	/**
 	 * Edit reservations scripts and style
 	 */
@@ -108,7 +107,6 @@ class WPRB_Reservations {
 
 	}
 
-
 	/**
 	 * Custom post type reservation
 	 */
@@ -135,7 +133,7 @@ class WPRB_Reservations {
 			'labels'             => $labels,
 			'description'        => __( 'Description.', 'wp-restaurant-booking' ),
 			'public'             => false,
-			'publicly_queryable' => true,
+			'publicly_queryable' => false,
 			'show_ui'            => true,
 			'show_in_menu'       => false,
 			'query_var'          => true,
@@ -150,7 +148,6 @@ class WPRB_Reservations {
 			register_post_type( 'reservation', $args );
 
 	}
-
 
 	/**
 	 * Custom placeholder for reservation title
@@ -171,7 +168,6 @@ class WPRB_Reservations {
 
 	}
 
-
 	/**
 	 * Add meta box
 	 *
@@ -182,7 +178,6 @@ class WPRB_Reservations {
 		add_meta_box( 'wprb-box', __( 'Reservation details', 'wp-restaurant-booking' ), array( $this, 'wprb_add_meta_box_callback' ), 'reservation' );
 
 	}
-
 
 	/**
 	 * The meta box content for reservation
@@ -196,7 +191,6 @@ class WPRB_Reservations {
 		echo '</div>';
 
 	}
-
 
 	/**
 	 * Generate the reservation title if empty
@@ -222,7 +216,6 @@ class WPRB_Reservations {
 		add_action( 'save_post', array( __CLASS__, 'save_single_reservation' ) );
 
 	}
-
 
 	/**
 	 * Get all the reservations of the date specified
@@ -308,7 +301,6 @@ class WPRB_Reservations {
 
 	}
 
-
 	/**
 	 * Get the reservation hours set by the admin
 	 *
@@ -356,7 +348,6 @@ class WPRB_Reservations {
 		return $output;
 
 	}
-
 
 	/**
 	 * Get bookables set for the day specified
@@ -407,7 +398,6 @@ class WPRB_Reservations {
 
 	}
 
-
 	/**
 	 * Get the interval time in a specific hour
 	 *
@@ -426,7 +416,6 @@ class WPRB_Reservations {
 		}
 
 	}
-
 
 	/**
 	 * The range of time influenced by the reservation
@@ -485,7 +474,6 @@ class WPRB_Reservations {
 		return $output;
 
 	}
-
 
 	/**
 	 * Get the bookable hours available based on the date provided
@@ -557,7 +545,6 @@ class WPRB_Reservations {
 
 	}
 
-
 	/**
 	 * Get the last minute already used for a specific date
 	 *
@@ -614,7 +601,6 @@ class WPRB_Reservations {
 		return $output;
 
 	}
-
 
 	/**
 	 * Get the last minute per hour of the day specified
@@ -680,7 +666,6 @@ class WPRB_Reservations {
 
 	}
 
-
 	/**
 	 * Get the external seats per hour of the specified day
 	 *
@@ -707,7 +692,6 @@ class WPRB_Reservations {
 		return false;
 
 	}
-
 
 	/**
 	 * Get the initial tables available in the restaurant
@@ -741,7 +725,6 @@ class WPRB_Reservations {
 		return $output;
 
 	}
-
 
 	/**
 	 * Get the reservations tables of the day specified
@@ -803,7 +786,6 @@ class WPRB_Reservations {
 
 	}
 
-
 	/**
 	 * Get the tables booked for the reservations of the given date and time
 	 *
@@ -835,7 +817,6 @@ class WPRB_Reservations {
 		return $output;
 
 	}
-
 
 	/**
 	 * Display the select with the available tables based on date and time provided or of the current reservation
@@ -918,7 +899,6 @@ class WPRB_Reservations {
 
 	}
 
-
 	/**
 	 * Display the available tables based on the date and time selected by the admin
 	 */
@@ -940,7 +920,6 @@ class WPRB_Reservations {
 
 	}
 
-
 	/**
 	 * Display the available tables based on the date and time selected by the admin
 	 */
@@ -960,7 +939,6 @@ class WPRB_Reservations {
 		exit;
 
 	}
-
 
 	/**
 	 * Update the reservation tables in the db if modified in archive page
@@ -1011,7 +989,6 @@ class WPRB_Reservations {
 
 	}
 
-
 	/**
 	 * Save the single reservations
 	 *
@@ -1040,14 +1017,21 @@ class WPRB_Reservations {
 				}
 			}
 
-			$date     = isset( $_POST['wprb-date'] ) ? sanitize_text_field( wp_unslash( $_POST['wprb-date'] ) ) : '';
-			$the_date = date( 'Y-m-d', strtotime( $date ) );
-			$time     = isset( $_POST['wprb-time'] ) ? sanitize_text_field( wp_unslash( $_POST['wprb-time'] ) ) : '';
-            $time     = str_replace( 'h', ':', $time );
-			$until    = isset( $_POST['wprb-until'] ) ? sanitize_text_field( wp_unslash( $_POST['wprb-until'] ) ) : '';
-			$external = isset( $_POST['wprb-external'] ) ? sanitize_text_field( wp_unslash( $_POST['wprb-external'] ) ) : '';
-			$notes    = isset( $_POST['wprb-notes'] ) ? sanitize_text_field( wp_unslash( $_POST['wprb-notes'] ) ) : '';
-			$status   = isset( $_POST['wprb-status'] ) ? sanitize_text_field( wp_unslash( $_POST['wprb-status'] ) ) : '';
+			$date      = isset( $_POST['wprb-date'] ) ? sanitize_text_field( wp_unslash( $_POST['wprb-date'] ) ) : '';
+            $timestamp = strtotime( $date );
+			$the_date  = date( 'Y-m-d', $timestamp );
+			$time      = isset( $_POST['wprb-time'] ) ? sanitize_text_field( wp_unslash( $_POST['wprb-time'] ) ) : '';
+            $time      = str_replace( 'h', ':', $time );
+			$until     = isset( $_POST['wprb-until'] ) ? sanitize_text_field( wp_unslash( $_POST['wprb-until'] ) ) : '';
+			$external  = isset( $_POST['wprb-external'] ) ? sanitize_text_field( wp_unslash( $_POST['wprb-external'] ) ) : '';
+			$notes     = isset( $_POST['wprb-notes'] ) ? sanitize_text_field( wp_unslash( $_POST['wprb-notes'] ) ) : '';
+			$status    = isset( $_POST['wprb-status'] ) ? sanitize_text_field( wp_unslash( $_POST['wprb-status'] ) ) : '';
+
+            /* Don't save reservation if date, time or people is empty */
+            if ( ( ! $timestamp || $timestamp < strtotime('today') ) || empty( $time ) || intval( $people ) < 1 ) {
+
+                return;
+            }
 
 			update_post_meta( $post_id, 'wprb-first-name', $first_name );
 			update_post_meta( $post_id, 'wprb-last-name', $last_name );
@@ -1087,9 +1071,7 @@ class WPRB_Reservations {
 
 			}
 		}
-
 	}
-
 
 	/**
 	 * Customize the reservation post table columns
@@ -1114,7 +1096,6 @@ class WPRB_Reservations {
 
 	}
 
-
 	/**
 	 * Get the status label of the reservation
 	 *
@@ -1131,7 +1112,6 @@ class WPRB_Reservations {
 		return '<a href="#wprb-status-modal" rel="modal:open" class="' . esc_attr( $class_active ) . 'wprb-status-label ' . esc_html( $status ) . '" ' . esc_attr( $data_post_id ) . ' data-status="' . esc_html( $status ) . '">' . esc_html__( ucfirst( $status ), 'wp-restaurant-booking' ) . '</a>';
 
 	}
-
 
 	/**
 	 * Check if the specified reservation has reached the time limit
@@ -1157,7 +1137,6 @@ class WPRB_Reservations {
 
 	}
 
-
 	/**
 	 * Get the reservation status and change it if expired
 	 *
@@ -1177,7 +1156,6 @@ class WPRB_Reservations {
 		echo $this->get_status_label( $status, $post_id );
 
 	}
-
 
 	/**
 	 * Manage the content of the reservatiosn post table columns
@@ -1265,7 +1243,6 @@ class WPRB_Reservations {
 
 	}
 
-
 	/**
 	 * Make the custom columns sortable
 	 *
@@ -1284,7 +1261,6 @@ class WPRB_Reservations {
 
 	}
 
-
 	/**
 	 * Activate the filter only in the edit page in the admin
 	 */
@@ -1293,7 +1269,6 @@ class WPRB_Reservations {
 		add_filter( 'request', array( $this, 'sort_reservations' ) );
 
 	}
-
 
 	/**
 	 * Sort reservations by day
@@ -1348,7 +1323,6 @@ class WPRB_Reservations {
 
 	}
 
-
 	/**
 	 * Remove the post date filter from the reservation index
 	 *
@@ -1367,7 +1341,6 @@ class WPRB_Reservations {
 		return $months;
 
 	}
-
 
 	/**
 	 * Add calendar field to filter reservations
@@ -1388,7 +1361,6 @@ class WPRB_Reservations {
 		echo '<input type="date" name="wprb-date" class="wprb-date list" value="' . esc_attr( $date ) . '">';
 
 	}
-
 
 	/**
 	 * Reservations filtered by date by the admin
@@ -1430,7 +1402,6 @@ class WPRB_Reservations {
 
 	}
 
-
 	/**
 	 * The modal window to change the reservation status
 	 */
@@ -1459,7 +1430,6 @@ class WPRB_Reservations {
 
 	}
 
-
 	/**
 	 * Change the reservations status in the db
 	 */
@@ -1481,6 +1451,6 @@ class WPRB_Reservations {
 
 	}
 
-
 }
 new WPRB_Reservations( true );
+

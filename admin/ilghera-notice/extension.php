@@ -16,7 +16,7 @@ class WPRB_Notice extends Ilghera_Notice {
     public function __construct() {
 
         $this->products[] = array(
-            'name'   => 'WP Restaurant Booking - Premium',
+            'name'   => 'ilGhera Restaurant Booking for WordPress - Premium',
             'slug'   => 'wp-restaurant-booking-premium',
             'sign'   => 'wprb',
             'domain' => 'wp-restaurant-booking',

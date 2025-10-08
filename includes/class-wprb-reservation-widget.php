@@ -700,7 +700,7 @@ class WPRB_Reservation_Widget {
 		echo '<div class="booking-end" data-title="' . esc_html__( 'Reservation completed', 'wp-restaurant-booking' ) . '">';
 
 			echo '<p class="wprb-step-description">';
-				echo '<i class="far fa-check-circle"></i><br>';
+				echo '<i class="fas fa-check-circle"></i><br>';
 
 				/* Translators: %s: customer first name */
 				printf( esc_html__( "Thanks %s!\n", 'wp-restaurant-booking' ), esc_html( $first_name ) );
@@ -731,7 +731,7 @@ class WPRB_Reservation_Widget {
 					/*Date*/
 					echo '<li class="date active" data-step="booking-date">';
 						echo '<span>';
-							echo '<i class="far fa-calendar-alt"></i>';
+							echo '<i class="fas fa-calendar-alt"></i>';
 						echo '</span><br>';
 						echo '<div class="value">' . esc_html( wp_unslash( __( 'Date', 'wp-restaurant-booking' ) ) ) . '</div>';
 					echo '</li>';
@@ -748,7 +748,7 @@ class WPRB_Reservation_Widget {
 					/*Time*/
 					echo '<li class="time" data-step="booking-hours">';
 						echo '<span>';
-							echo '<i class="far fa-clock"></i>';
+							echo '<i class="fas fa-clock"></i>';
 						echo '</span><br>';
 						echo '<div class="value">' . esc_html( wp_unslash( __( 'Time', 'wp-restaurant-booking' ) ) ) . '</div>';
 					echo '</li>';

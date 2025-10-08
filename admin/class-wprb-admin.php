@@ -16,7 +16,6 @@ class WPRB_Admin {
      */
     public $saved_hours;
 
-
 	/**
 	 * Class constructor
 	 *
@@ -53,7 +52,6 @@ class WPRB_Admin {
 
 	}
 
-
 	/**
 	 * Back-end scripts and style
 	 */
@@ -64,7 +62,7 @@ class WPRB_Admin {
 
 		$admin_page = get_current_screen();
 
-		$pages = array( 'wprb_page_wprb-settings', 'edit-reservation', 'reservation' );
+		$pages = array( 'rb-for-wp_page_wprb-settings', 'edit-reservation', 'reservation' );
 
 		if ( in_array( $admin_page->id, $pages ) ) {
 
@@ -84,7 +82,7 @@ class WPRB_Admin {
 
 		}
 
-		if ( 'wprb_page_wprb-settings' === $admin_page->id ) {
+		if ( 'rb-for-wp_page_wprb-settings' === $admin_page->id ) {
 
 			/*css*/
 			wp_enqueue_style( 'wprb-admin-style', WPRB_URI . 'css/wprb-admin.css' );
@@ -116,7 +114,6 @@ class WPRB_Admin {
 		}
 
 	}
-
 
 	/**
 	 * Add Reservations Manager user role
@@ -176,7 +173,6 @@ class WPRB_Admin {
 
 	}
 
-
 	/**
 	 * Get the unread reservations
 	 *
@@ -203,7 +199,6 @@ class WPRB_Admin {
 
 	}
 
-
 	/**
 	 * Add all plugin admin pages and menu items
 	 */
@@ -212,10 +207,10 @@ class WPRB_Admin {
 		$unread_reservations = $this->get_unread_reservations();
 		$bouble_count = '<span class="wprb update-plugins count-' . $unread_reservations . '" title="' . $unread_reservations . '""><span class="update-count">' . $unread_reservations . '</span></span>';
 
-		$menu_label = sprintf( 'WPRB %s', $bouble_count );
+		$menu_label = sprintf( 'RB for WP %s', $bouble_count );
 
 		/*Main menu item*/
-		$hook = add_menu_page( 'WP Restaurant Booking', $menu_label, 'wprb_edit_reservations', 'edit.php?post_type=reservation', null, 'dashicons-food', 59 );
+		$hook = add_menu_page( 'ilGhera Restaurant Booking for WordPress', $menu_label, 'wprb_edit_reservations', 'edit.php?post_type=reservation', null, 'dashicons-food', 59 );
 
 		/*Reservations*/
 		add_submenu_page( 'edit.php?post_type=reservation', __( 'All reservations', 'wp-restaurant-booking' ), __( 'All reservations', 'wp-restaurant-booking' ), 'wprb_edit_reservations', 'edit.php?post_type=reservation' );
@@ -227,7 +222,6 @@ class WPRB_Admin {
 		add_submenu_page( 'edit.php?post_type=reservation', __( 'Settings', 'wp-restaurant-booking' ), __( 'Settings', 'wp-restaurant-booking' ), 'wprb_edit_reservations', 'wprb-settings', array( $this, 'wprb_settings' ) );
 
 	}
-
 
 	/**
 	 * The days of the week
@@ -247,7 +241,6 @@ class WPRB_Admin {
 		);
 
 	}
-
 
 	/**
 	 * Go premium button
@@ -274,7 +267,6 @@ class WPRB_Admin {
 
 	}
 
-
 	/**
 	 * Return a single hours element as ajax callback
 	 */
@@ -292,7 +284,6 @@ class WPRB_Admin {
 		exit;
 
 	}
-
 
 	/**
 	 * Display a single hours element
@@ -339,7 +330,6 @@ class WPRB_Admin {
 
 	}
 
-
 	/**
 	 * Display the hours element in the plugin admin area
 	 *
@@ -369,7 +359,6 @@ class WPRB_Admin {
 
 	}
 
-
 	/**
 	 * Return a single last minute element as ajax callback
 	 */
@@ -386,7 +375,6 @@ class WPRB_Admin {
 		exit;
 
 	}
-
 
 	/**
 	 * Display a single last minute
@@ -435,7 +423,6 @@ class WPRB_Admin {
 
 	}
 
-
 	/**
 	 * Display the last minute element in the plugin admin area
 	 */
@@ -444,7 +431,6 @@ class WPRB_Admin {
 		$this->last_minute();
 
 	}
-
 
 	/**
 	 * Display a single room information
@@ -494,7 +480,6 @@ class WPRB_Admin {
 
 	}
 
-
 	/**
 	 * Return a single room tables element as ajax callback
 	 */
@@ -511,7 +496,6 @@ class WPRB_Admin {
 		exit;
 
 	}
-
 
 	/**
 	 * Display the room tables element in the plugin admin area
@@ -537,7 +521,6 @@ class WPRB_Admin {
 		}
 
 	} 
-
 
 	/**
 	 * Display a single closing period
@@ -578,7 +561,6 @@ class WPRB_Admin {
 
 	}
 
-
 	/**
 	 * Display the last minute element in the plugin admin area
 	 */
@@ -587,7 +569,6 @@ class WPRB_Admin {
 		$this->closing_period();
 
 	}
-
 
 	/**
 	 * Save the serervation option in the db
@@ -702,7 +683,6 @@ class WPRB_Admin {
 
 	}
 
-
 	/**
 	 * Save last minute
 	 */
@@ -751,7 +731,6 @@ class WPRB_Admin {
 
 	}
 
-
 	/**
 	 * Save rooms tables
 	 */
@@ -789,7 +768,6 @@ class WPRB_Admin {
 
 	}
 
-
 	/**
 	 * Save notifications
 	 */
@@ -807,7 +785,6 @@ class WPRB_Admin {
 
 	}
 
-
 	/**
 	 * Options page
 	 */
@@ -823,7 +800,7 @@ class WPRB_Admin {
 			echo '<div class="wrap-left">';
 
 				/*Header*/
-				echo '<h1 class="wprb main">' . esc_html( __( 'WP Restaurant Booking', 'wp-restaurant-booking' ) ) . '</h1>';
+				echo '<h1 class="wprb main">' . esc_html( __( 'ilGhera Restaurant Booking for WordPress', 'wp-restaurant-booking' ) ) . '</h1>';
 
 				/*Plugin options menu*/
 				echo '<div class="icon32 icon32-woocommerce-settings" id="icon-woocommerce"><br></div>';
@@ -902,3 +879,4 @@ class WPRB_Admin {
 
 }
 new WPRB_Admin( true );
+

@@ -1,16 +1,16 @@
-=== WP Restaurant Booking ===
+=== ilGhera Restaurant Booking for WordPress ===
 Contributors: ghera74
 Tags: booking, ticket, reservation, restaurant, bar
-Version: 1.2.1
+Version: 1.2.2
 Requires at least: 5.0
 Tested up to: 6.8
 License: GPLv2
 
-**WP Restaurant Booking** is a feature-rich and easy to use reservation system for bars and restaurants.
+**ilGhera Restaurant Booking for WordPress** is a feature-rich and easy to use reservation system for bars and restaurants.
 
 == Description ==
 
-**WP Restaurant Booking** is a feature-rich and easy to use reservation system for bars and restaurants.
+**ilGhera Restaurant Booking for WordPress** is a feature-rich and easy to use reservation system for bars and restaurants.
 
 **AVAILABLE FUNCTIONALITIES**
 
@@ -31,16 +31,16 @@ https://youtu.be/fAk2Hzm2E7k
 
 == Installation ==
 
-* Download WP Restaurant Booking
+* Download ilGhera Restaurant Booking for WordPress
 * Upload the 'wp-restaurant-booking’ directory to your '/wp-content/plugins/' directory, using your favorite method (ftp, sftp, scp, etc...)
-* Activate WP Restaurant Booking from your Plugins page.
-* Once Activated, go to **WPRB** menu and set you preferences.
+* Activate ilGhera Restaurant Booking for WordPress from your Plugins page.
+    * Once Activated, go to **Restaurant Booking for WP** menu and set you preferences.
 
 **From your WordPress dashboard**
 
 * Visit *Plugins > Add New*
-* Search for *WP Restaurant Booking* and download it.
-* Activate WP Restaurant Booking from your Plugins page.
+* Search for *ilGhera Restaurant Booking for WordPress* and download it.
+* Activate ilGhera Restaurant Booking for WordPress from your Plugins page.
 * Once Activated, go to **WPRB** menu and set you preferences.
 
 == Screenshots ==
@@ -57,6 +57,18 @@ https://youtu.be/fAk2Hzm2E7k
 
 
 == Changelog ==
+
+= 1.2.2 =
+Release Date: 8 October 2025
+
+    * Bug: Fixed security vulnerability allowing botnets to bypass mandatory reservation fields (Date, Time, People)
+    * Bug: Corrected missing icons in the booking widget by ensuring Font Awesome 5 compatibility
+    * Bug: Resolved issue with reservation archive and single reservation posts being visible in front-end (preventing Google indexing)
+    * Update: (Premium) Plugin Update Checker (PUC)
+    * Update: (Premium) ilGhera Notice
+    * Update: Minor code cleanup
+    * Update: Translations
+
 
 = 1.2.1 = 
 Release Date: 23 June 2025
