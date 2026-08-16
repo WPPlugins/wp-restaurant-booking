@@ -1,9 +1,10 @@
 === ilGhera Restaurant Booking for WordPress ===
 Contributors: ghera74
 Tags: booking, ticket, reservation, restaurant, bar
-Version: 1.2.2
+Version: 1.2.3
+Stable tag: 1.2.3
 Requires at least: 5.0
-Tested up to: 6.8
+Tested up to: 7.0
 License: GPLv2
 
 **ilGhera Restaurant Booking for WordPress** is a feature-rich and easy to use reservation system for bars and restaurants.
@@ -57,6 +58,12 @@ https://youtu.be/fAk2Hzm2E7k
 
 
 == Changelog ==
+
+= 1.2.3 =
+Release Date: 13 August 2026
+
+    * Compatibility: WordPress 7.0
+
 
 = 1.2.2 =
 Release Date: 8 October 2025
