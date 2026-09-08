@@ -16,6 +16,8 @@ $margin_time               = get_option( 'wprb-margin-time' );
 $medium_time               = get_option( 'wprb-medium-time' );
 $expiration_time           = get_option( 'wprb-expiration-time' );
 $policy_page               = get_option( 'wprb-policy-page' );
+$widget_color              = get_option( 'wprb-widget-color' );
+$widget_text_color         = get_option( 'wprb-widget-text-color' );
 ?>
 <!-- Form -->
 <form name="wprb-set-generals" class="wprb-set-generals wprb-form"  method="post" action="">
@@ -94,6 +96,20 @@ $policy_page               = get_option( 'wprb-policy-page' );
 			<td>
 				<input type="number" name="wprb-expiration-time" class="wprb-selector" step="5" min="10" max="1440" value="<?php echo esc_attr( $expiration_time ); ?>" placeholder="Default 60">
 				<p class="description"><?php esc_html_e( 'The delay time in minutes to consider a reservation as expired.', 'wp-restaurant-booking' ); ?></p>
+			</td>
+		</tr>
+		<tr>
+			<th scope="row"><?php esc_html_e( 'Widget color', 'wp-restaurant-booking' ); ?></th>
+			<td>
+				<input type="text" class="wprb-color-field" name="wprb-widget-color" value="<?php echo esc_attr( $widget_color ); ?>">
+				<p class="description"><?php esc_html_e( 'Main color of the booking widget. Leave empty to use the default yellow.', 'wp-restaurant-booking' ); ?></p>
+			</td>
+		</tr>
+		<tr>
+			<th scope="row"><?php esc_html_e( 'Widget text color', 'wp-restaurant-booking' ); ?></th>
+			<td>
+				<input type="text" class="wprb-color-field" name="wprb-widget-text-color" value="<?php echo esc_attr( $widget_text_color ); ?>">
+				<p class="description"><?php esc_html_e( 'Text color used on top of the widget main color, for contrast. Leave empty to use the default white.', 'wp-restaurant-booking' ); ?></p>
 			</td>
 		</tr>
 	</table>

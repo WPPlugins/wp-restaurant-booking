@@ -15,7 +15,7 @@
 	/*box-shadow: 2px 0px 10px 1px #fff;*/
 	display: inline-block;
 	padding: 2px 20px; 
-	background: #f5b016;
+	background: var(--wprb-widget-color, #f5b016);
 	border-radius: 5px;
 	cursor: pointer;
     pointer-events: auto;
@@ -47,7 +47,7 @@
 
 .wprb-booking-button a,
 .wprb-booking-button a:hover {
-	color: #fff !important;
+	color: var(--wprb-widget-text-color, #fff) !important;
 	text-decoration: none;
 	font-family: "Helvetica Neue",Helvetica,Arial,sans-serif;
 	font-size: 14px;
@@ -79,10 +79,10 @@
 
 #wprb-booking-modal h2 {
 	text-align: center;
-	background: #f5b016;
+	background: var(--wprb-widget-color, #f5b016);
 	margin: 0;
 	padding: 40px 0 20px;
-	color: #fff;
+	color: var(--wprb-widget-text-color, #fff);
     font-size: 2em;
 	-webkit-border-radius: 8px 8px 0 0;
 	-moz-border-radius: 8px 8px 0 0;
@@ -104,7 +104,7 @@
 
 #wprb-booking-modal .header-bar {
 	display: block;
-	background: #f5b016;
+	background: var(--wprb-widget-color, #f5b016);
 	min-height: 100px;
 }
 
@@ -120,6 +120,14 @@
 	text-align: center;
 	position: relative;
     margin: 0;
+}
+
+.header-bar_steps li {
+	color: var(--wprb-widget-text-color, #333);
+}
+
+.header-bar_steps li.active span i {
+	color: var(--wprb-widget-color, #333);
 }
 
 .header-bar_steps li:first-child::before {
@@ -140,7 +148,7 @@
 
 #wprb-booking-modal ul li span {
 	text-align: center;
-	background-color: #f5b016;
+	background-color: var(--wprb-widget-color, #f5b016);
 	width: 44px;
 	height: 44px;
 	display: inline-block;
@@ -152,7 +160,7 @@
 #wprb-booking-modal ul li.active span {
 	opacity: 1;
 	background-color: #fff;
-	border: 2px solid #f0a417;
+	border: 2px solid var(--wprb-widget-accent-color, #f0a417);
 	cursor: pointer;
 }
 
@@ -225,9 +233,9 @@ p.wprb-step-description.last-minute {
 
 .booking-people_numbers__number input[type="button"]:hover,
 .booking-people_numbers__number input[type="button"].active {
-	background: #f5b016 !important;
+	background: var(--wprb-widget-color, #f5b016) !important;
     text-decoration: none;
-	color: #fff; 	
+	color: var(--wprb-widget-text-color, #fff); 	
 }
 
 .booking-people_numbers__number:last-child {
@@ -276,8 +284,8 @@ p.wprb-step-description.last-minute {
 }
 
 .booking-people_numbers__number.active select {
-	background: #f5b016;
-	color: #fff;
+	background: var(--wprb-widget-color, #f5b016);
+	color: var(--wprb-widget-text-color, #fff);
 }
 
 .booking-people_numbers__number.active::after {
@@ -402,9 +410,9 @@ p.wprb-step-description.last-minute {
 
 .booking-hours ul li input:hover,
 .booking-hours ul li input.active {
-	color: #fff;
+	color: var(--wprb-widget-text-color, #fff);
     text-decoration: none;
-	background: #f5b016;
+	background: var(--wprb-widget-color, #f5b016);
 }
 
 .wprb-external-container {
@@ -473,12 +481,12 @@ p.wprb-step-description.last-minute {
 }
 
 #wprb-reservation input[type="checkbox"]:checked {
-    background-color: #f5b016;
+    background-color: var(--wprb-widget-color, #f5b016);
 }
 
 #wprb-reservation input[type="checkbox"]:checked:after {
     content: '✔';
-    color: white;
+    color: var(--wprb-widget-text-color, white);
     position: relative;
     top: -3px;
     left: 1px;
@@ -554,8 +562,30 @@ label[for="policy-field"] a {
 
 .booking-end .fa-check-circle {
 	font-size: 400%;
-	color: #f5b016; /*temp*/
+	color: var(--wprb-widget-color, #f5b016);
 	margin-bottom: 1.5rem;
+}
+
+/*
+ * Override the air-datepicker library's own default theme (#ff9a19)
+ * so the calendar follows the widget color too. Needs !important:
+ * the library's stylesheet is enqueued after wprb.css and its own
+ * rules don't use !important, so source order alone isn't enough.
+ */
+.datepicker--day-name {
+	color: var(--wprb-widget-color, #ff9a19) !important;
+}
+
+.-current-,
+.-selected-,
+.datepicker--cell.-selected-.-current- {
+	background: var(--wprb-widget-color, #ff9a19) !important;
+	color: var(--wprb-widget-text-color, #fff) !important;
+}
+
+.-focus-,
+.-selected-.-focus- {
+	background: var(--wprb-widget-color, #ff9a19) !important;
 }
 
 @media screen and (max-width: 1000px) {

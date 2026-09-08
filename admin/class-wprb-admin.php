@@ -28,25 +28,14 @@ class WPRB_Admin {
 		if ( $init ) {
 
 			add_action( 'admin_init', array( $this, 'save_reservations_settings' ) );
-			add_action( 'admin_init', array( $this, 'save_last_minute_settings' ) );
+			add_action( 'admin_init', array( $this, 'save_closing_days_settings' ) );
 			add_action( 'admin_init', array( $this, 'save_rooms_tables_settings' ) );
 			add_action( 'admin_init', array( $this, 'save_notifications_settings' ) );
 			add_action( 'admin_enqueue_scripts', array( $this, 'wprb_admin_scripts' ) );
 			add_action( 'admin_menu', array( $this, 'register_wprb_admin' ) );
 			add_action( 'wp_ajax_wprb-add-hours', array( $this, 'hours_element_callback' ) );
-			add_action( 'wp_ajax_wprb-add-last-minute', array( $this, 'last_minute_element_callback' ) );
 			add_action( 'wp_ajax_wprb-add-closing-period', array( $this, 'closing_period_element_callback' ) );
 			add_action( 'wp_ajax_wprb-add-room-tables', array( $this, 'room_tables_element_callback' ) );
-
-			add_action(
-				'in_plugin_update_message-' . basename( WPRB_DIR ) . '/wp-restaurant-booking.php',
-				array(
-					$this,
-					'wprb_update_message',
-				),
-				10,
-				2
-			);
 
 		}
 
@@ -76,7 +65,6 @@ class WPRB_Admin {
 
 			/*Nonce*/
 			$add_hours_nonce          = wp_create_nonce( 'wprb-add-hours' );
-			$add_last_minute_nonce    = wp_create_nonce( 'wprb-add-last-minute' );
 			$add_closing_period_nonce = wp_create_nonce( 'wprb-add-closing-period' );
 			$add_room_tables_nonce    = wp_create_nonce( 'wprb-add-room-tables' );
 
@@ -87,10 +75,12 @@ class WPRB_Admin {
 			/*css*/
 			wp_enqueue_style( 'wprb-admin-style', WPRB_URI . 'css/wprb-admin.css' );
 			wp_enqueue_style( 'tzcheckbox-style', WPRB_URI . 'js/tzCheckbox/jquery.tzCheckbox/jquery.tzCheckbox.css' );
+			wp_enqueue_style( 'wp-color-picker' );
 
 			/*js*/
 			wp_enqueue_script( 'wprb-admin-js', WPRB_URI . 'js/wprb-admin.js', array( 'jquery' ), '1.0', true );
 			wp_enqueue_script( 'tzcheckbox', WPRB_URI . 'js/tzCheckbox/jquery.tzCheckbox/jquery.tzCheckbox.js', array( 'jquery' ) );
+			wp_enqueue_script( 'wp-color-picker' );
 
 			/*Pass data to the script file*/
 			wp_localize_script(
@@ -98,7 +88,6 @@ class WPRB_Admin {
 				'wprbSettings',
 				array(
 					'addHoursNonce'         => $add_hours_nonce,
-					'addLastMinuteNonce'    => $add_last_minute_nonce,
 					'addClosingPeriodNonce' => $add_closing_period_nonce,
 					'addRoomTablesNonce'    => $add_room_tables_nonce,
 				)
@@ -243,31 +232,6 @@ class WPRB_Admin {
 	}
 
 	/**
-	 * Go premium button
-	 */
-	public function go_premium() {
-
-		$title = __( 'This is a premium functionality, click here for more information', 'wp-restaurant-booking' );
-		$output = '<span class="wprb label label-warning premium">';
-			$output .= '<a href="https://www.ilghera.com/product/wp-restaurant-booking-premium" target="_blank" title="' . esc_attr( $title ) . '">Premium</a>';
-		$output .= '</span>';
-
-		$allowed = array(
-			'span' => array(
-				'class' => [],
-			),
-			'a'    => array(
-				'target' => [],
-				'title'  => [],
-				'href'   => [],
-			),
-		);
-
-		echo wp_kses( $output, $allowed );
-
-	}
-
-	/**
 	 * Return a single hours element as ajax callback
 	 */
 	public function hours_element_callback() {
@@ -297,18 +261,17 @@ class WPRB_Admin {
 		$from  = isset( $data['from'] ) ? $data['from'] : '';
 		$to    = isset( $data['to'] ) ? $data['to'] : '';
 		$every = isset( $data['every'] ) ? $data['every'] : '';
-		$disabled = 1 !== $number ? ' disabled' : '';
 
 		echo '<div class="wprb-hours-element-' . esc_attr( $number ) . ' hours-element">';
 
 			echo '<label for="wprb-bookable-hours-from">' . esc_html__( 'From', 'wp-restaurant-booking' ) . '</label>';
-			echo '<input type="time" name="wprb-' . esc_attr( $day ) . '-bookable-hours-from-' . esc_attr( $number ) . '" id="wprb-' . esc_attr( $day ) . '-bookable-hours-from" class="wprb-bookable-hours-from" max="23:59" value="' . esc_attr( $from ) . '" required' . $disabled . '>';
+			echo '<input type="time" name="wprb-' . esc_attr( $day ) . '-bookable-hours-from-' . esc_attr( $number ) . '" id="wprb-' . esc_attr( $day ) . '-bookable-hours-from" class="wprb-bookable-hours-from" max="23:59" value="' . esc_attr( $from ) . '">';
 
 			echo '<label for="wprb-bookable-hours-to">' . esc_html__( 'to', 'wp-restaurant-booking' ) . '</label>';
-			echo '<input type="time" name="wprb-' . esc_attr( $day ) . '-bookable-hours-to-' . esc_attr( $number ) . '" id="wprb-' . esc_attr( $day ) . '-bookable-hours-to" class="wprb-bookable-hours-to" max="23:59" value="' . esc_attr( $to ) . '" required' . $disabled . '>';
+			echo '<input type="time" name="wprb-' . esc_attr( $day ) . '-bookable-hours-to-' . esc_attr( $number ) . '" id="wprb-' . esc_attr( $day ) . '-bookable-hours-to" class="wprb-bookable-hours-to" max="23:59" value="' . esc_attr( $to ) . '">';
 
 			echo '<label for="wprb-bookable-hours-every">' . esc_html__( 'every (minutes)', 'wp-restaurant-booking' ) . '</label>';
-			echo '<input type="number" name="wprb-' . esc_attr( $day ) . '-bookable-hours-every-' . esc_attr( $number ) . '" id="wprb-' . esc_attr( $day ) . '-bookable-hours-every" class="wprb-bookable-hours-every" min="5" max="60" step="5" placeholder="15" value="' . esc_attr( $every ) . '" required' . $disabled . '>';
+			echo '<input type="number" name="wprb-' . esc_attr( $day ) . '-bookable-hours-every-' . esc_attr( $number ) . '" id="wprb-' . esc_attr( $day ) . '-bookable-hours-every" class="wprb-bookable-hours-every" min="5" max="60" step="5" placeholder="15" value="' . esc_attr( $every ) . '">';
 
 			if ( 1 === $number ) {
 
@@ -341,7 +304,13 @@ class WPRB_Admin {
 
 			if ( $this->saved_hours && isset( $this->saved_hours[ $day ] )) {
 
-				$this->hours_element( $day, 1, $this->saved_hours[ $day ][1] );
+				$count = count( $this->saved_hours[ $day ] );
+
+				for ( $i = 1; $i <= $count; $i++ ) {
+
+					$this->hours_element( $day, $i, $this->saved_hours[ $day ][ $i ] );
+
+				}
 
 			} else {
 
@@ -349,86 +318,7 @@ class WPRB_Admin {
 
 			}
 
-			echo '<div class="go-premium">';
-
-				$this->go_premium();
-			
-			echo '</div>';
-	
 		echo '</div>';
-
-	}
-
-	/**
-	 * Return a single last minute element as ajax callback
-	 */
-	public function last_minute_element_callback() {
-
-		if ( isset( $_POST['number'], $_POST['wprb-add-last-minute-nonce'] ) && wp_verify_nonce( wp_unslash( $_POST['wprb-add-last-minute-nonce'] ), 'wprb-add-last-minute' ) ) {
-
-			$number = sanitize_text_field( wp_unslash( $_POST['number'] ) );
-
-			$this->last_minute( $number );
-
-		}
-
-		exit;
-
-	}
-
-	/**
-	 * Display a single last minute
-	 *
-	 * @param int   $number the number of hours element.
-	 * @param array $data single element data coming from the db.
-	 */
-	public function last_minute( $number = 0, $data = array() ) {
-
-		$date   = null;
-		$from   = null;
-		$to     = null;
-		$people = null;
-
-		echo '<div class="wprb-last-minute-element-' . esc_attr( $number ) . ' last-minute-element">';
-
-			echo '<label for="wprb-last-minute-date">' . esc_html__( 'On', 'wp-restaurant-booking' ) . '</label>';
-			echo '<input type="date" name="wprb-last-minute-date-' . esc_attr( $number ) . '" id="wprb-last-minute-date" class="wprb-last-minute-date" min="' . esc_html( date( 'Y-m-d' ) ) . '" value="' . esc_attr( $date ) . '" disabled>';
-
-			echo '<label for="wprb-last-minute-from">' . esc_html__( 'from', 'wp-restaurant-booking' ) . '</label>';
-			echo '<input type="time" name="wprb-last-minute-from-' . esc_attr( $number ) . '" id="wprb-last-minute-from" class="wprb-last-minute-from" min="12:00" max="23:00" value="' . esc_attr( $from ) . '" required disabled>';
-
-			echo '<label for="wprb-last-minute-to">' . esc_html__( 'to', 'wp-restaurant-booking' ) . '</label>';
-			echo '<input type="time" name="wprb-last-minute-to-' . esc_attr( $number ) . '" id="wprb-last-minute-to" class="wprb-last-minute-to" min="12:00" max="23:00" value="' . esc_attr( $to ) . '" required disabled>';
-
-			echo '<label for="wprb-last-minute-people">' . esc_html__( 'people', 'wp-restaurant-booking' ) . '</label>';
-			echo '<input type="number" name="wprb-last-minute-people-' . esc_attr( $number ) . '" id="wprb-last-minute-people" class="wprb-last-minute-people" step="1" placeholder="0" value="' . esc_attr( $people ) . '" required disabled>';
-
-			if ( 0 === $number ) {
-
-				echo '<div class="wprb-add-last-minute-container">';
-					echo '<img class="add-last-minute" src="' . esc_url( WPRB_URI . 'images/add-icon.png' ) . '">';
-					echo '<img class="add-last-minute-hover" src="' . esc_url( WPRB_URI . 'images/add-icon-hover.png' ) . '">';
-				echo '</div>';
-
-			} else {
-
-				echo '<div class="wprb-remove-last-minute-container">';
-					echo '<img class="remove-last-minute" src="' . esc_url( WPRB_URI . 'images/remove-icon.png' ) . '">';
-					echo '<img class="remove-last-minute-hover" src="' . esc_url( WPRB_URI . 'images/remove-icon-hover.png' ) . '">';
-				echo '</div>';
-
-			}
-						
-		echo '</div>';
-
-	}
-
-	/**
-	 * Display the last minute element in the plugin admin area
-	 */
-	public function display_last_minute_elements() {
-
-		$this->last_minute();
 
 	}
 
@@ -440,9 +330,8 @@ class WPRB_Admin {
 	 */
 	public function room_tables( $number = 0, $data = array() ) {
 
-		$name     = isset( $data['name'] ) ? $data['name'] : '';
-		$tables   = isset( $data['tables'] ) ? $data['tables'] : 0;
-		$disabled = 0 !== $number ? ' disabled' : '';
+		$name   = isset( $data['name'] ) ? $data['name'] : '';
+		$tables = isset( $data['tables'] ) ? $data['tables'] : 0;
 
 		echo '<tr class="wprb-room-tables-element-' . esc_attr( $number ) . ' room-tables-element">';
 
@@ -451,27 +340,11 @@ class WPRB_Admin {
 			echo '<td>';
 
 				echo '<label>' . esc_html__( 'Name', 'wp-restaurant-booking' ) . '</label>';
-				echo '<input type="text" name="room-name-' . esc_attr( $number ) . '" value="' . esc_attr( $name ) . '" placeholder="' . sprintf( esc_attr( 'Room %d', 'wp-restaurant-booking' ), esc_attr( $number + 1 ) ) . '"' . $disabled . '>';
+				echo '<input type="text" name="room-name-' . esc_attr( $number ) . '" value="' . esc_attr( $name ) . '" placeholder="' . sprintf( esc_attr( 'Room %d', 'wp-restaurant-booking' ), esc_attr( $number + 1 ) ) . '">';
 
 				echo '<label>' . esc_html__( 'Tables', 'wp-restaurant-booking' ) . '</label>';
-				echo '<input type="number" name="tables-number-' . esc_attr( $number ) . '" min="1" value="' . esc_attr( $tables ) . '"' . $disabled . '>';
+				echo '<input type="number" name="tables-number-' . esc_attr( $number ) . '" min="1" value="' . esc_attr( $tables ) . '">';
 
-				if ( 0 === $number ) {
-
-					echo '<div class="wprb-add-room-tables-container">';
-						echo '<img class="add-room-tables" src="' . esc_url( WPRB_URI . 'images/add-icon.png' ) . '">';
-						echo '<img class="add-room-tables-hover" src="' . esc_url( WPRB_URI . 'images/add-icon-hover.png' ) . '">';
-					echo '</div>';
-
-				} else {
-
-					echo '<div class="wprb-remove-room-tables-container">';
-						echo '<img class="remove-room-tables" src="' . esc_url( WPRB_URI . 'images/remove-icon.png' ) . '">';
-						echo '<img class="remove-room-tables-hover" src="' . esc_url( WPRB_URI . 'images/remove-icon-hover.png' ) . '">';
-					echo '</div>';
-
-				}
-				
 				echo '<p class="description">' . esc_html__( 'Add a name and the number of tables to this restaurant room', 'wp-restaurant-booking' ) . '</p>';
 
 			echo '</td>';
@@ -530,8 +403,8 @@ class WPRB_Admin {
 	 */
 	public function closing_period( $number = 0, $data = array() ) {
 
-		$from   = null;
-		$to     = null;
+		$from = isset( $data['from'] ) ? $data['from'] : '';
+		$to   = isset( $data['to'] ) ? $data['to'] : '';
 
 		echo '<div class="wprb-closing-period-element-' . esc_attr( $number ) . ' closing-period-element">';
 
@@ -562,11 +435,87 @@ class WPRB_Admin {
 	}
 
 	/**
-	 * Display the last minute element in the plugin admin area
+	 * Return a single closing period element as ajax callback
+	 */
+	public function closing_period_element_callback() {
+
+		if ( isset( $_POST['number'], $_POST['wprb-add-closing-period-nonce'] ) && wp_verify_nonce( wp_unslash( $_POST['wprb-add-closing-period-nonce'] ), 'wprb-add-closing-period' ) ) {
+
+			$number = sanitize_text_field( wp_unslash( $_POST['number'] ) );
+
+			$this->closing_period( $number );
+
+		}
+
+		exit;
+
+	}
+
+	/**
+	 * Auto-delete the closing periods out of date
+	 */
+	public function get_filtered_closing_periods() {
+
+		$output = null;
+
+		$closing_periods = get_option( 'wprb-closing-periods' );
+
+		if ( $closing_periods ) {
+
+			$count = count( $closing_periods );
+
+			for ( $i = 0; $i < $count; $i++ ) {
+
+				$to = isset( $closing_periods[ $i ]['to'] ) ? $closing_periods[ $i ]['to'] : '';
+
+				/*Check for expired elements*/
+				if ( $to ) {
+
+					$to  = strtotime( $to );
+					$now = strtotime( 'now' );
+
+					if ( $now > $to ) {
+
+						unset( $closing_periods[ $i ] );
+
+					}
+
+				}
+
+			}
+
+			$output = array_values( $closing_periods );
+
+			update_option( 'wprb-closing-periods', $output );
+
+			return $output;
+
+		}
+
+	}
+
+	/**
+	 * Display the closing period elements in the plugin admin area
 	 */
 	public function display_closing_period_elements() {
 
-		$this->closing_period();
+		$closing_periods = $this->get_filtered_closing_periods();
+
+		if ( $closing_periods ) {
+
+			$count = count( $closing_periods );
+
+			for ( $i = 0; $i < $count; $i++ ) {
+
+				$this->closing_period( $i, $closing_periods[ $i ] );
+
+			}
+
+		} else {
+
+			$this->closing_period();
+
+		}
 
 	}
 
@@ -605,6 +554,14 @@ class WPRB_Admin {
 			/*Expiration time*/
 			$expiration_time = isset( $_POST['wprb-expiration-time'] ) ? sanitize_text_field( wp_unslash( $_POST['wprb-expiration-time'] ) ) : '';
 			update_option( 'wprb-expiration-time', $expiration_time );
+
+			/*Widget color*/
+			$widget_color = isset( $_POST['wprb-widget-color'] ) ? sanitize_hex_color( wp_unslash( $_POST['wprb-widget-color'] ) ) : '';
+			update_option( 'wprb-widget-color', $widget_color );
+
+			/*Widget text color*/
+			$widget_text_color = isset( $_POST['wprb-widget-text-color'] ) ? sanitize_hex_color( wp_unslash( $_POST['wprb-widget-text-color'] ) ) : '';
+			update_option( 'wprb-widget-text-color', $widget_text_color );
 
 		}
 
@@ -659,19 +616,28 @@ class WPRB_Admin {
 
 			foreach ( self::week() as $key => $value ) {
 
-				$from = isset( $_POST[ 'wprb-' . $key . '-bookable-hours-from-1' ] ) ? sanitize_text_field( wp_unslash( $_POST[ 'wprb-' . $key . '-bookable-hours-from-1' ] ) ) : null;
+				/*10 is the current limit*/
+				for ( $i = 1; $i <= 10; $i++ ) {
 
-				$to = isset( $_POST[ 'wprb-' . $key . '-bookable-hours-to-1' ] ) ? sanitize_text_field( wp_unslash( $_POST[ 'wprb-' . $key . '-bookable-hours-to-1' ] ) ) : null;
+					$from = isset( $_POST[ 'wprb-' . $key . '-bookable-hours-from-' . $i ] ) ? sanitize_text_field( wp_unslash( $_POST[ 'wprb-' . $key . '-bookable-hours-from-' . $i ] ) ) : null;
 
-				$every = isset( $_POST[ 'wprb-' . $key . '-bookable-hours-every-1' ] ) ? sanitize_text_field( wp_unslash( $_POST[ 'wprb-' . $key . '-bookable-hours-every-1' ] ) ) : null;
+					$to = isset( $_POST[ 'wprb-' . $key . '-bookable-hours-to-' . $i ] ) ? sanitize_text_field( wp_unslash( $_POST[ 'wprb-' . $key . '-bookable-hours-to-' . $i ] ) ) : null;
 
-				if ( $from && $to && $every ) {
+					$every = isset( $_POST[ 'wprb-' . $key . '-bookable-hours-every-' . $i ] ) ? sanitize_text_field( wp_unslash( $_POST[ 'wprb-' . $key . '-bookable-hours-every-' . $i ] ) ) : null;
 
-					$save_hours[ $key ][1] = array(
-						'from'  => $from,
-						'to'    => $to,
-						'every' => $every,
-					);
+					if ( $from && $to && $every ) {
+
+						$save_hours[ $key ][ $i ] = array(
+							'from'  => $from,
+							'to'    => $to,
+							'every' => $every,
+						);
+
+					} else {
+
+						break;
+
+					}
 
 				}
 
@@ -684,37 +650,30 @@ class WPRB_Admin {
 	}
 
 	/**
-	 * Save last minute
+	 * Save closing days
 	 */
-	public function save_last_minute_settings() {
+	public function save_closing_days_settings() {
 
-		if ( isset( $_POST['wprb-set-last-minute-sent'], $_POST['wprb-set-last-minute-nonce'] ) && wp_verify_nonce( wp_unslash( $_POST['wprb-set-last-minute-nonce'] ), 'wprb-set-last-minute' ) ) {
+		if ( isset( $_POST['wprb-set-closing-days-sent'], $_POST['wprb-set-closing-days-nonce'] ) && wp_verify_nonce( wp_unslash( $_POST['wprb-set-closing-days-nonce'] ), 'wprb-set-closing-days' ) ) {
 
-			/*Last minute activate*/
-			$activate = isset( $_POST['wprb-activate-last-minute'] ) ? sanitize_text_field( wp_unslash( $_POST['wprb-activate-last-minute'] ) ) : 0;
-			update_option( 'wprb-activate-last-minute', $activate );
+			/*Closing days*/
+			$closing_days = isset( $_POST['wprb-closing-days'] ) ? $_POST['wprb-closing-days'] : '';
+			update_option( 'wprb-closing-days', $closing_days );
 
-			/*Last minute description*/
-			$description = isset( $_POST['wprb-last-minute-description'] ) ? sanitize_text_field( wp_unslash( $_POST['wprb-last-minute-description'] ) ) : '';
-			update_option( 'wprb-last-minute-description', $description );
-
-			/*Set last minute*/
-			$last_minute = array();
+			/*Closing periods*/
+			$closing_periods = array();
 
 			/*20 is the current limit*/
 			for ( $i = 0; $i <= 20; $i++ ) {
 
-				$date = isset( $_POST[ 'wprb-last-minute-date-' . $i ] ) ? sanitize_text_field( wp_unslash( $_POST[ 'wprb-last-minute-date-' . $i ] ) ) : null;
-				$from = isset( $_POST[ 'wprb-last-minute-from-' . $i ] ) ? sanitize_text_field( wp_unslash( $_POST[ 'wprb-last-minute-from-' . $i ] ) ) : null;
-				$to = isset( $_POST[ 'wprb-last-minute-to-' . $i ] ) ? sanitize_text_field( wp_unslash( $_POST[ 'wprb-last-minute-to-' . $i ] ) ) : null;
-				$people = isset( $_POST[ 'wprb-last-minute-people-' . $i ] ) ? sanitize_text_field( wp_unslash( $_POST[ 'wprb-last-minute-people-' . $i ] ) ) : null;
-				if ( $date && $from && $to && $people ) {
+				$from = isset( $_POST[ 'wprb-closing-period-from-' . $i ] ) ? sanitize_text_field( wp_unslash( $_POST[ 'wprb-closing-period-from-' . $i ] ) ) : null;
+				$to   = isset( $_POST[ 'wprb-closing-period-to-' . $i ] ) ? sanitize_text_field( wp_unslash( $_POST[ 'wprb-closing-period-to-' . $i ] ) ) : null;
 
-					$last_minute[ $i ] = array(
-						'date'   => $date,
+				if ( $from && $to ) {
+
+					$closing_periods[ $i ] = array(
 						'from'   => $from,
 						'to'     => $to,
-						'people' => $people,
 					);
 
 				} else {
@@ -725,7 +684,7 @@ class WPRB_Admin {
 
 			}
 
-			update_option( 'wprb-last-minute', $last_minute );
+			update_option( 'wprb-closing-periods', $closing_periods );
 
 		}
 
@@ -781,6 +740,9 @@ class WPRB_Admin {
 			$admin_recipients = isset( $_POST['wprb-admin-recipients'] ) && '' !== $_POST['wprb-admin-recipients'] ? explode( ' ', sanitize_text_field( wp_unslash( $_POST['wprb-admin-recipients'] ) ) ) : '';
 			update_option( 'wprb-admin-recipients', $admin_recipients );
 
+			$user_activate = isset( $_POST['wprb-activate-user-notification'] ) ? sanitize_text_field( wp_unslash( $_POST['wprb-activate-user-notification'] ) ) : '';
+			update_option( 'wprb-activate-user-notification', $user_activate );
+
 		}
 
 	}
@@ -810,8 +772,8 @@ class WPRB_Admin {
 					echo '<a href="#" data-link="wprb-set-tables" class="nav-tab" onclick="return false;">' . esc_html( __( 'Tables', 'wp-restaurant-booking' ) ) . '</a>';
 					echo '<a href="#" data-link="wprb-set-hours" class="nav-tab" onclick="return false;">' . esc_html( __( 'Hours', 'wp-restaurant-booking' ) ) . '</a>';
 					echo '<a href="#" data-link="wprb-set-closing-days" class="nav-tab" onclick="return false;">' . esc_html( __( 'Closing days', 'wp-restaurant-booking' ) ) . '</a>';
-					echo '<a href="#" data-link="wprb-set-last-minute" class="nav-tab" onclick="return false;">' . esc_html( __( 'Last minute', 'wp-restaurant-booking' ) ) . '</a>';
 					echo '<a href="#" data-link="wprb-set-notifications" class="nav-tab" onclick="return false;">' . esc_html( __( 'Notifications', 'wp-restaurant-booking' ) ) . '</a>';
+					echo '<a href="#" data-link="wprb-set-premium" class="nav-tab nav-tab-premium" onclick="return false;"><span class="dashicons dashicons-star-filled"></span> ' . esc_html( __( 'Premium', 'wp-restaurant-booking' ) ) . '</a>';
 				echo '</h2>';
 
 				/*General settings*/
@@ -849,17 +811,17 @@ class WPRB_Admin {
 
 				echo '</div>';
 
-				/*Set last minute*/
-				echo '<div id="wprb-set-last-minute" class="wprb-admin">';
-
-					include( WPRB_ADMIN . 'wprb-set-last-minute-template.php' );
-
-				echo '</div>';
-
 				/*Set notifications*/
 				echo '<div id="wprb-set-notifications" class="wprb-admin">';
 
 					include( WPRB_ADMIN . 'wprb-set-notifications-template.php' );
+
+				echo '</div>';
+
+				/*Premium features*/
+				echo '<div id="wprb-set-premium" class="wprb-admin">';
+
+					include( WPRB_ADMIN . 'wprb-set-premium-template.php' );
 
 				echo '</div>';
 

@@ -69,21 +69,6 @@ a.message {
 	top: 2px;
 }
 
-.nav-tab.not-available, .nav-tab.not-available:hover {
-	border-width: 1px 1px medium;
-    border-style: solid solid none;
-    border-color: #CCC #CCC -moz-use-text-color;
-    -moz-border-top-colors: none;
-    -moz-border-right-colors: none;
-    -moz-border-bottom-colors: none;
-    -moz-border-left-colors: none;
-    border-image: none;
-    background: #E4E4E4 none repeat scroll 0% 0%;
-    display: inline-block;
-    text-decoration: none;
-    opacity:0.4;
-}
-
 #wprb-orders span.wprb-copy-url {
 	display: inline-block;
 	margin-left: 10px;
@@ -543,34 +528,6 @@ span.external {
 	width: 160px;
 }
 
-.wprb.label-warning.premium {
-    display: inline-block;
-    margin: 10px 0 0;
-	padding: 7px 14px;
-	font-size: 12px;
-	font-weight: bold;
-	line-height: 1;
-	text-align: center;
-	white-space: nowrap;
-	vertical-align: baseline;
-	border-radius: .25em;
-	background-color: #f0ad4e;
-	cursor: pointer;
-}
-
-.label-warning a {
-	color: #ffffff;
-	text-decoration: none;
-}
-
-.label-warning a:hover {
-	color: #0073aa;
-}
-
-.go-premium {
-	display: none;
-}
-
 .old-table {
 	display: block;
 	color: #888;
@@ -589,11 +546,131 @@ span.external {
 	}
 
 	.wrap-right {
-		float: none; 
-		width: 100%; 
-		text-align: center; 
+		float: none;
+		width: 100%;
+		text-align: center;
 		padding-top: 3rem;
 	}
 
 
+}
+
+.nav-tab-premium {
+	color: #b8860b !important;
+	font-weight: 600;
+}
+
+.nav-tab-premium:hover,
+.nav-tab-premium:focus {
+	color: #8b6508 !important;
+}
+
+.nav-tab-premium .dashicons {
+	font-size: 14px;
+	width: 14px;
+	height: 14px;
+	vertical-align: text-bottom;
+	margin-right: 2px;
+}
+
+.nav-tab-premium.nav-tab-active {
+	color: #f0b90b !important;
+	border-bottom-color: #f0b90b !important;
+}
+
+.wprb-premium-upsell {
+	max-width: 860px;
+	margin-top: 1.5rem;
+}
+
+.wprb-premium-header {
+	text-align: center;
+	padding: 2rem 1rem;
+	background: #fff;
+	border: 1px solid #e0e0e0;
+	border-radius: 4px;
+	margin-bottom: 1.5rem;
+}
+
+.wprb-premium-header .dashicons {
+	font-size: 2.5rem;
+	width: 2.5rem;
+	height: 2.5rem;
+	color: #f0b90b;
+}
+
+.wprb-premium-header h2 {
+	font-size: 1.6rem;
+	margin: 0.5rem 0;
+	color: #23282d;
+}
+
+.wprb-premium-header .description {
+	font-size: 1rem;
+	color: #666;
+}
+
+.wprb-premium-features {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+	gap: 1rem;
+	margin-bottom: 1.5rem;
+}
+
+.wprb-feature {
+	background: #fff;
+	border: 1px solid #e0e0e0;
+	border-radius: 4px;
+	padding: 1.5rem;
+	transition: box-shadow 0.2s ease;
+}
+
+.wprb-feature:hover {
+	box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.wprb-feature .dashicons {
+	font-size: 2rem;
+	width: 2rem;
+	height: 2rem;
+	color: #f0b90b;
+}
+
+.wprb-feature h3 {
+	margin: 0.5rem 0;
+	font-size: 1rem;
+	color: #23282d;
+}
+
+.wprb-feature p {
+	margin: 0;
+	color: #666;
+	font-size: 0.9rem;
+}
+
+.wprb-premium-cta {
+	text-align: center;
+	padding: 2rem;
+	background: #fff;
+	border: 1px solid #e0e0e0;
+	border-radius: 4px;
+}
+
+.wprb-premium-cta .button-hero {
+	background: #f0b90b;
+	border-color: #d4a009;
+	color: #fff;
+	font-size: 1.1rem;
+	padding: 0.6rem 2rem;
+}
+
+.wprb-premium-cta .button-hero:hover {
+	background: #d4a009;
+	border-color: #b8860b;
+	color: #fff;
+}
+
+.wprb-premium-cta .description {
+	margin-top: 0.75rem;
+	color: #666;
 }

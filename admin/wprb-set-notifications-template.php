@@ -10,14 +10,7 @@
 
 $admin_activate       = get_option( 'wprb-activate-admin-notification' );
 $admin_recipients     = get_option( 'wprb-admin-recipients' ) ? get_option( 'wprb-admin-recipients' ) : array( get_option( 'admin_email' ) );
-
-/*Define the user object*/
-$default_user_object  = WPRB_Notifications::default_user_object();
-$user_object          = null;
-
-/*Define the admin object*/
-$default_user_message = WPRB_Notifications::default_user_message();
-$user_message         = null;
+$user_activate        = get_option( 'wprb-activate-user-notification' );
 ?>
 
 <form name="wprb-set-notifications" class="wprb-form"  method="post" action="">
@@ -52,31 +45,8 @@ $user_message         = null;
 		<tr class="wprb-activate-user-notifications-field">
 			<th scope="row"><?php esc_html_e( 'User notifications', 'wp-restaurant-booking' ); ?></th>
 			<td>
-				<input type="checkbox" name="wprb-activate-user-notification" id="wprb-activate-user-notification" value="1">
+				<input type="checkbox" name="wprb-activate-user-notification" id="wprb-activate-user-notification" value="1"<?php echo ( 1 == $user_activate ? ' checked="checked"' : '' ); ?>>
 				<p class="description"><?php esc_html_e( 'Activate email notifications for the user.', 'wp-restaurant-booking' ); ?></p>
-			</td>
-		</tr>
-		<tr class="wprb-user-notification-field" style="display: none;">
-			<th scope="row"><?php esc_html_e( 'Object', 'wp-restaurant-booking' ); ?></th>
-			<td>
-				<input type="text" name="wprb-user-notification-object" class="wprb-user-notification-object regular-text" placeholder="<?php echo esc_attr( $default_user_object ); ?>" value="<?php echo esc_attr( $user_object ); ?>" disabled>
-				<p class="description"><?php esc_html_e( 'Specify a different email object.', 'wp-restaurant-booking' ); ?></p>
-			</td>
-		</tr>
-		<tr class="wprb-user-notification-field" style="display: none;">
-			<th scope="row"><?php esc_html_e( 'Message', 'wp-restaurant-booking' ); ?></th>
-			<td>
-				<textarea type="text" name="wprb-user-notification-message" class="wprb-user-notification-message regular-text" rows="6" placeholder="<?php echo esc_attr( $default_user_message ); ?>" disabled><?php echo esc_html( $user_message ); ?></textarea>
-				<p class="description">
-					<?php
-					echo '<span class="shortcodes">';
-						echo '<code>[first-name]</code> <code>[last-name]</code> <code>[email]</code> <code>[phone]</code>';
-						echo '<code>[people]</code> <code>[in-outdoor]</code> <code>[date]</code> <code>[time]</code> <code>[until]</code> <code>[notes]</code>';
-					echo '</span>';
-					esc_html_e( 'Specify a different email message.', 'wp-restaurant-booking' );
-					?>
-				</p>
-				<?php $admin->go_premium(); ?>
 			</td>
 		</tr>
 	</table>

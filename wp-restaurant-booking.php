@@ -1,10 +1,10 @@
 <?php
 /**
  * Plugin Name: ilGhera Restaurant Booking for WordPress
- * Plugin URI: https://www.ilghera.com/product/wordpress-restaurant-booking-premium
+ * Plugin URI: https://www.ilghera.com/product/wp-restaurant-booking-premium
  * Description: A feature-rich and easy to use reservation system for bars and restaurants.
  * Author: ilGhera
- * Version: 1.2.4
+ * Version: 1.3.0
  * Author URI: https://ilghera.com
  * Requires at least: 5.0
  * Tested up to: 7.1

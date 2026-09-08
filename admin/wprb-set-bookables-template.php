@@ -14,14 +14,6 @@ $bookable       = get_option( 'wprb-bookable' );
 <form name="wprb-set-bookables" class="wprb-set-bookables wprb-form"  method="post" action="">
 
 	<table class="form-table">
-		<tr class="wprb-activate-external-seats-field">
-			<th scope="row"><?php esc_html_e( 'External seats', 'wp-restaurant-booking' ); ?></th>
-			<td>
-				<input type="checkbox" name="wprb-activate-external-seats" id="wprb-activate-external-seats" value="1">
-				<p class="description"><?php esc_html_e( 'Activate if external seats are available in your restaurant in this season.', 'wp-restaurant-booking' ); ?></p>
-				<?php $admin->go_premium(); ?>
-			</td>
-		</tr>
 		<tr>
 			<th scope="row"><?php esc_html_e( 'Bookable seats', 'wp-restaurant-booking' ); ?></th>
 			<td>
@@ -32,7 +24,6 @@ $bookable       = get_option( 'wprb-bookable' );
 						/*The cols name*/
 						if ( 'mon' === $key ) {
 							echo '<div class="wprb-col"><h4>' . esc_html__( 'Internal seats', 'wp-restaurant-booking' ) . '</h4></div>';
-							echo '<div class="wprb-col external"><h4>' . esc_html__( 'External seats', 'wp-restaurant-booking' ) . '</h4></div>';
 							echo '<div class="wprb-col min-bookable"><h4>' . esc_html__( 'Minimum bookable number', 'wp-restaurant-booking' ) . '</h4></div>';
 							echo '<div class="wprb-col max-bookable"><h4>' . esc_html__( 'Maximum bookable number', 'wp-restaurant-booking' ) . '</h4></div>';
 							echo '<div class="clear"></div>';
@@ -47,12 +38,6 @@ $bookable       = get_option( 'wprb-bookable' );
 							$bookable_value = isset( $bookable[ $key ]['bookable'] ) ? $bookable[ $key ]['bookable'] : 0;
 
 							echo '<input type="number" name="wprb-bookable-seats-' . esc_attr( $key ) . '" id="wprb-bookable-seats" class="' . esc_attr( $key ) . '" placeholder="0" value="' . esc_attr( $bookable_value ) . '">';
-						echo '</div>';
-
-						echo '<div class="wprb-col external">';
-
-							echo '<input type="number" name="wprb-external-seats-' . esc_attr( $key ) . '" id="wprb-external-seats" class="' . esc_attr( $key ) . '" placeholder="0" value="0" disabled>';
-
 						echo '</div>';
 
 						echo '<div class="wprb-col min-bookable">';

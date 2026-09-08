@@ -107,12 +107,86 @@ class WPRB_Reservation_Widget {
 
 
 	/**
+	 * Darken a hex color by the given percentage
+	 *
+	 * @param string $hex     the hex color (with or without #).
+	 * @param int    $percent darken percentage.
+	 * @return string the darkened hex color, empty string if invalid input.
+	 */
+	private function darken_color( $hex, $percent = 12 ) {
+
+		$hex = ltrim( $hex, '#' );
+
+		if ( 3 === strlen( $hex ) ) {
+			$hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
+		}
+
+		if ( 6 !== strlen( $hex ) || ! ctype_xdigit( $hex ) ) {
+			return '';
+		}
+
+		list( $r, $g, $b ) = array_map( 'hexdec', str_split( $hex, 2 ) );
+
+		$r = max( 0, round( $r * ( 1 - $percent / 100 ) ) );
+		$g = max( 0, round( $g * ( 1 - $percent / 100 ) ) );
+		$b = max( 0, round( $b * ( 1 - $percent / 100 ) ) );
+
+		return sprintf( '#%02x%02x%02x', $r, $g, $b );
+
+	}
+
+
+	/**
+	 * Build the CSS custom properties for the widget colors, if set
+	 *
+	 * @param string $color      the main widget color.
+	 * @param string $text_color the widget text color.
+	 * @return string the CSS, empty string if no color is set.
+	 */
+	private function widget_color_css( $color, $text_color ) {
+
+		$vars = array();
+
+		if ( $color ) {
+
+			$vars[] = '--wprb-widget-color: ' . $color . ';';
+
+			$accent = $this->darken_color( $color );
+
+			if ( $accent ) {
+				$vars[] = '--wprb-widget-accent-color: ' . $accent . ';';
+			}
+		}
+
+		if ( $text_color ) {
+			$vars[] = '--wprb-widget-text-color: ' . $text_color . ';';
+		}
+
+		if ( empty( $vars ) ) {
+			return '';
+		}
+
+		return ':root{' . implode( ' ', $vars ) . '}';
+
+	}
+
+
+	/**
 	 * Scripts and style
 	 */
 	public function wprb_scripts() {
 
 		/*css*/
 		wp_enqueue_style( 'wprb-style', WPRB_URI . 'css/wprb.css' );
+
+		$widget_color      = get_option( 'wprb-widget-color' );
+		$widget_text_color = get_option( 'wprb-widget-text-color' );
+		$widget_color_css  = $this->widget_color_css( $widget_color, $widget_text_color );
+
+		if ( $widget_color_css ) {
+			wp_add_inline_style( 'wprb-style', $widget_color_css );
+		}
+
 		wp_enqueue_style( 'modal-style', WPRB_URI . 'css/jquery.modal.min.css' );
 		wp_enqueue_style( 'font-awesome', WPRB_URI . 'css/fontawesome/all.min.css' );
 		wp_enqueue_style( 'datepicker-css', WPRB_URI . 'js/air-datepicker/dist/css/datepicker.min.css' );

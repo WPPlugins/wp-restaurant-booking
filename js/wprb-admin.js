@@ -16,23 +16,18 @@ var wprbAdminController = function() {
 		self.wprbPagination();
 		self.chosen();
 		self.tzCheckbox();
-		self.externalSeats();
 		self.addHours();
 		self.removeHours();
-		self.addLastMinute();
-		self.removeLastMinute();
 		self.addclosingPeriod();
 		self.removeClosingPeriod();
 		self.addRoomTables();
 		self.removeRoomTables();
 		self.minDateClosingPeriodTo();
 		self.autoCompleteFields('internal');
-		self.autoCompleteFields('external');
 		self.autoCompleteFields('min');
 		self.autoCompleteFields('max');
-		self.lastMinuteElement();
 		self.notificationsElement();
-		self.notificationsShortcodes();
+		self.widgetColorPicker();
 	}
 
 	/**
@@ -128,43 +123,6 @@ var wprbAdminController = function() {
 
 
 	/**
-	 *External seats option
-	 */
-	self.externalSeats = function() {
-
-		jQuery(function($){
-
-			var col             = $('.wprb-col.external');
-			var fieldContainer  = $('.wprb-activate-external-seats-field');
-			var field           = $('input', fieldContainer);
-
-			var fieldCheck = function() {
-
-				if ( 'checked' == field.attr('checked') ) {
-
-					col.show();
-
-				} else {
-
-					col.hide();
-
-				}
-			
-			}
-			fieldCheck();
-
-			$('span.tzCheckBox', fieldContainer).on('click', function(){
-
-				fieldCheck();
-
-			})	
-
-		})
-
-	}
-
-
-	/**
 	 * Add a new hours element
 	 */
 	self.addHours = function() {
@@ -189,9 +147,6 @@ var wprbAdminController = function() {
 
 					$(prev).after(response);
 
-					/*Display go premium*/
-					$('.go-premium', container).show('slow');
-
 				})
 
 			})
@@ -215,13 +170,6 @@ var wprbAdminController = function() {
 
 				$(element).remove();
 
-				/*Hide go premium*/
-				if ( $('.wprb-hours-element-2', container).length == 0 ) {
-
-					$('.go-premium', container).hide();
-
-				}
-
 			})
 
 		})
@@ -230,9 +178,9 @@ var wprbAdminController = function() {
 
 
 	/**
-	 * Auto-complete the bookable and external fields of every day, copying the values from the firsts setted
+	 * Auto-complete the bookable fields of every day, copying the values from the firsts setted
 	 *
-	 * @param  {Boolean} external true for external field, default for bookable.
+	 * @param  {string} type field type.
 	 */
 	self.autoCompleteFields = function( type = 'internal' ) {
 
@@ -243,17 +191,12 @@ var wprbAdminController = function() {
 
 			switch (type) {
 
-				case 'internal':
-				element = '#wprb-bookable-seats';
+			case 'internal':
+			element = '#wprb-bookable-seats';
 
-				break;
+			break;
 
-				case 'external':
-				element = '#wprb-external-seats';
-
-				break;
-
-				case 'min':
+			case 'min':
 				element = '#wprb-min-bookable';
 
 				break;
@@ -278,93 +221,6 @@ var wprbAdminController = function() {
 					}
 
 				})
-
-			})
-
-		})
-
-	}
-
-
-	/**
-	 * Handles the visibility of the last minute fields
-	 */
-	self.lastMinuteElement = function() {
-
-		jQuery(function($){
-
-			var toggle      = $('.wprb-activate-last-minute-field .tzCheckBox');
-			var lastMinute  = $('.wprb-add-last-minute-field');
-
-			if ($(toggle).hasClass('checked')) {
-
-				lastMinute.show();
-
-			}
-
-			$(toggle).on('click', function(){
-				
-				if ($(this).hasClass('checked')) {
-
-					lastMinute.show('slow');
-
-				} else {
-
-					lastMinute.hide();
-
-				}
-			
-			})
-
-		})
-
-	}
-
-
-	/**
-	 * Add a new last minute
-	 */
-	self.addLastMinute = function() {
-
-		jQuery(function($){
-
-			$(document).on('click', '.add-last-minute-hover', function(){
-
-
-				var count = $('.last-minute-element').length;
-				var prev  = $('.wprb-last-minute-element-' + ( count - 1 ) );
-				var next  = count;
-				var data  = {
-					'action': 'wprb-add-last-minute',
-					'wprb-add-last-minute-nonce': wprbSettings.addLastMinuteNonce,
-					'number': next
-				}
-
-				$.post(ajaxurl, data, function(response){
-
-					$(prev).after(response);
-
-				})
-
-			})
-
-		})
-
-	}
-
-	
-	/**
-	 * Remove a last minute
-	 */
-	self.removeLastMinute = function() {
-
-		jQuery(function($){
-
-			$(document).on('click', '.remove-last-minute-hover', function(){
-
-				var element = $(this).closest('.last-minute-element');
-
-				$(element).remove();
 
 			})
 
@@ -462,9 +318,6 @@ var wprbAdminController = function() {
 
 				$.post(ajaxurl, data, function(response){
 
-					/*Display go premium*/
-					$('.wprb-set-rooms-tables .go-premium').show('slow');
-					
 					$(prev).after(response);
 
 				})
@@ -488,13 +341,6 @@ var wprbAdminController = function() {
 				var element = $(this).closest('.room-tables-element');
 
 				$(element).remove();
-
-				/*Hide go premium*/
-				if ( $('.wprb-room-tables-element-1').length == 0 ) {
-
-					$('.wprb-set-rooms-tables .go-premium').hide();
-
-				}
 
 			})
 
@@ -563,38 +409,22 @@ var wprbAdminController = function() {
 
 
 	/**
-	 * Copy shortcodes to use in user notification
+	 * Widget colors picker
 	 */
-	self.notificationsShortcodes = function() {
+	self.widgetColorPicker = function() {
 
 		jQuery(function($){
 
-			var $temp;
-			var shortcode;
+			if ( typeof $.fn.wpColorPicker === 'function' ) {
 
-			/*Add title*/
-			$('.shortcodes code').each( function(){
+				$('.wprb-color-field').wpColorPicker();
 
-				$(this).attr('title', 'Click to copy');
-
-			})
-
-			/*Copy shortcode*/
-			$('.shortcodes code').on( 'click', function(){
-
-				$temp     = $('<input>');
-				shortcode = $(this);
-				
-				$('body').append($temp);
-				$temp.val($(shortcode).text()).select();
-				document.execCommand('copy');
-				$temp.remove();
-
-			})
+			}
 
 		})
 
 	}
+
 
 }
 

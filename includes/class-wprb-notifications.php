@@ -47,6 +47,7 @@ class WPRB_Notifications {
 
 		$this->define_shortcodes();
 		$this->send_admin_notification();
+		$this->send_user_notification();
 
 	}
 
@@ -254,6 +255,28 @@ class WPRB_Notifications {
 			$subject = sprintf( __( 'New reservation from %1$s for %2$s', 'wp-restaurant-booking' ), $this->first_name, $this->date );
 
 			$message = do_shortcode( self::default_admin_message( $this->until, $this->notes ) );
+
+			$this->mail_from_filters();
+
+			$sent = wp_mail( $to, $subject, $message );
+
+		}
+
+	}
+
+
+	/**
+	 * Send user notification if activated
+	 */
+	public function send_user_notification() {
+
+		if ( get_option( 'wprb-activate-user-notification' ) ) {
+
+			$to = $this->email;
+
+			$subject = do_shortcode( self::default_user_object() );
+
+			$message = do_shortcode( self::default_user_message( $this->until, $this->notes ) );
 
 			$this->mail_from_filters();
 

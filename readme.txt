@@ -1,8 +1,8 @@
 === ilGhera Restaurant Booking for WordPress ===
 Contributors: ghera74
 Tags: booking, ticket, reservation, restaurant, bar
-Version: 1.2.4
-Stable tag: 1.2.4
+Version: 1.3.0
+Stable tag: 1.3.0
 Requires at least: 5.0
 Tested up to: 7.1
 License: GPLv2
@@ -15,18 +15,30 @@ License: GPLv2
 
 **AVAILABLE FUNCTIONALITIES**
 
-* Activate/ deactivate the booking functionlity in a click.
+* Activate/deactivate the booking function in a click.
 * Booking widget position, even using the shortcode *[booking-button]*.
-* Set a number of bookable seats for each day of the week.
-* Define the time slots that can be booked every day
-* Outdoor tables option (Premium).
-* Last minute table option (Premium).
-* Set time limit within which to book a table.
+* Customizable widget colors (background and text color).
+* Set a number of bookable seats for each day of the week, with a minimum and a maximum bookable.
+* Multiple bookable time slots for each day (for example lunch and dinner), with the interval between one time and the next.
+* Closing days: days of the week and closing periods on specific dates (holidays).
+* Set a time limit within which to book a table.
 * Set an average time of the customer at the table, useful for calculating availability.
 * Assign a table to each reservation.
 * Change reservation status in a click.
 * Set an expiration time to consider a reservation as expired.
 * Admin and user email notifications.
+
+**PREMIUM VERSION**
+
+The premium version of **ilGhera Restaurant Booking for WordPress** adds the following functionalities:
+
+* Outdoor seats, with availability calculated separately.
+* Last minute tables.
+* Multiple rooms, each with its own number of tables.
+* HTML email templates with custom header and footer.
+* Inline booking form using the shortcode *[booking-form]*.
+
+https://www.ilghera.com/product/wp-restaurant-booking-premium/
 
 https://youtu.be/fAk2Hzm2E7k
 
@@ -46,18 +58,34 @@ https://youtu.be/fAk2Hzm2E7k
 
 == Screenshots ==
 
-1. Select date and number of people
+1. Select the date and the number of people
 2. Select the booking time
 3. Add your data
 4. The reservation was completed
-5. General settings
-6. Last minute settings (Premium)
-7. Admin and user email settings
-8. Admin reservations
-9. Edit single reservation
+5. General settings, with the booking widget colors
+6. Bookable seats for each day of the week
+7. Bookable time slots, more than one for each day
+8. Closing days and closing periods
+9. Admin and user email notifications
+10. Admin reservations
+11. Edit single reservation
+12. The functionalities available in the premium version
 
 
 == Changelog ==
+
+= 1.3.0 =
+Release Date: 7 September 2026
+
+    * New: multiple bookable time slots for each day, now included in the free version.
+    * New: closing days, both weekdays and closing periods on specific dates, now included in the free version.
+    * New: customizable booking widget colors (background and text color).
+    * New: Premium tab with the list of the features available in the premium version.
+    * Tweak: settings pages cleaned up, the options reserved to the premium version are no longer shown as disabled fields.
+    * Fix: the confirmation email was never sent to the customer, and the User notifications switch was not saved.
+    * Fix: the Chosen library used by the multiple selects was enqueued but not included in the package, so both files returned a 404.
+    * Fix: the link to the premium version pointed to a page that no longer exists.
+
 
 = 1.2.4 =
 Release Date: 20 August 2026
