@@ -1,8 +1,8 @@
 === ilGhera Restaurant Booking for WordPress ===
 Contributors: ghera74
 Tags: booking, ticket, reservation, restaurant, bar
-Version: 1.3.0
-Stable tag: 1.3.0
+Version: 1.3.1
+Stable tag: 1.3.1
 Requires at least: 5.0
 Tested up to: 7.1
 License: GPLv2
@@ -73,6 +73,12 @@ https://youtu.be/fAk2Hzm2E7k
 
 
 == Changelog ==
+
+= 1.3.1 =
+Release Date: 19 November 2026
+
+    * Bug Fix: link al premium nella lingua dell'utente, con tracciamento
+
 
 = 1.3.0 =
 Release Date: 7 September 2026

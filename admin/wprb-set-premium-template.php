@@ -52,7 +52,7 @@
 	</div>
 
 	<div class="wprb-premium-cta">
-		<a href="https://www.ilghera.com/product/wp-restaurant-booking-premium/" target="_blank" class="button button-primary button-hero">
+		<a href="<?php echo esc_url( wprb_ilghera_url( 'wp-restaurant-booking-premium', 'settings' ) ); ?>" target="_blank" class="button button-primary button-hero">
 			<?php esc_html_e( 'Get Premium', 'wp-restaurant-booking' ); ?>
 		</a>
 		<p class="description">
